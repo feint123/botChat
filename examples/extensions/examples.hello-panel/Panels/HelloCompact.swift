@@ -67,7 +67,6 @@ struct HelloCompactModel: Equatable {
 private enum HelloCompactCopy {
     static let title = "Hello 窗口"
     static let note = "窗口实例独立于面板实例"
-    static let symbol = "macwindow.on.rectangle"
     static let pressTitle = "点我"
     static let pressSymbol = "hand.tap"
     /// 交互节点 id：与 `ui.py` 的 `payload.get("nodeId")` 判定逐字一致。
@@ -76,13 +75,18 @@ private enum HelloCompactCopy {
 
 // MARK: - 视图
 
+/// **标题与图标不在内容区画**：`window` 槽复用同一个 `ExtensionPanelColumn`，宿主照样给
+/// 它画一条 chrome 行（图标取清单 `client.view.icon`、标题取 `client.view.title`）。内容区
+/// 再画一遍「同一个图标 + 同一个标题」就是双层 header（`docs/extension-panel-native.md`
+/// §14.5「一条列只有一条宿主 chrome 行」）。
 struct HelloCompactView: View {
     let host: PanelHost
     let row: HelloCompactModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: host.metric("spacing.m")) {
-            header
+            // 计数是「动作真的跑到了插件」的证据，属**状态展示**，按 §十四 的分界线留在内容区。
+            KitTag(row.hits, role: .info)
             Text(row.note)
                 .kitText(.annotation, tone: .fgTertiary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -99,18 +103,5 @@ struct HelloCompactView: View {
         }
         .padding(host.metric("spacing.l"))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private var header: some View {
-        HStack(spacing: host.metric("spacing.s")) {
-            Image(systemName: HelloCompactCopy.symbol)
-                .kitText(.title, tone: .fgSecondary)
-            Text(row.title)
-                .kitText(.title, weight: .semibold)
-                .lineLimit(1)
-            Spacer(minLength: 0)
-            // 计数是「动作真的跑到了插件」的证据：窗口这一面也把它摆出来。
-            KitTag(row.hits, role: .info)
-        }
     }
 }

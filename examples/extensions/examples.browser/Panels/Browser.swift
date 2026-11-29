@@ -251,7 +251,7 @@ struct BrowserView: View {
             }
             WebViewContainer(webView: webView)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            footer
+            statusLine
         }
         .padding(host.metric("spacing.m"))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -301,8 +301,8 @@ struct BrowserView: View {
         webView.load(URLRequest(url: url))
     }
 
-    /// 页脚：标题 + 「已加载 N 页」（后者是往返探针的显示面）。
-    private var footer: some View {
+    /// 状态行：标题 + 「已加载 N 页」（往返探针的显示面）；文本不是 chrome，留在内容区（§十四）。
+    private var statusLine: some View {
         HStack(spacing: host.metric("spacing.s")) {
             Text(model.pageTitle.isEmpty ? BrowserCopy.emptyTitle : model.pageTitle)
                 .kitText(.caption, tone: .fgSecondary)

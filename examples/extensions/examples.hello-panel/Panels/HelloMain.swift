@@ -58,13 +58,11 @@ final class HelloMainPanel: NSObject, PanelInstance {
 // MARK: - 数据
 
 struct HelloMainModel: Equatable {
-    let title: String
     let instance: String
     let hits: Int
     let verbose: Bool
 
     init(payload: PanelData) {
-        title = payload.string("title", HelloMainCopy.title)
         instance = payload.string("instance", HelloMainCopy.unknownInstance)
         hits = payload.int("hits")
         verbose = payload.bool("verbose")
@@ -72,14 +70,12 @@ struct HelloMainModel: Equatable {
 }
 
 private enum HelloMainCopy {
-    static let title = "Hello 面板"
     static let unknownInstance = "（未提供实例键）"
     static let instancePrefix = "实例："
     static let hitsPrefix = "已点击"
     static let hitsSuffix = "次"
     static let verboseOn = "开关：开"
     static let verboseOff = "开关：关"
-    static let symbol = "hand.wave"
     static let pressTitle = "点我"
     static let pressSymbol = "hand.tap"
     static let verboseTitle = "详细模式"
@@ -98,7 +94,6 @@ struct HelloMainView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: host.metric("spacing.s")) {
-            header
             Text(HelloMainCopy.instancePrefix + row.instance)
                 .kitText(.caption, tone: .fgSecondary)
                 .lineLimit(1)
@@ -110,18 +105,10 @@ struct HelloMainView: View {
         .frame(maxWidth: .infinity, alignment: .topLeading)
     }
 
-    private var header: some View {
-        HStack(spacing: host.metric("spacing.s")) {
-            Image(systemName: HelloMainCopy.symbol)
-                .kitText(.title, tone: .fgSecondary)
-            Text(row.title)
-                .kitText(.sectionTitle, weight: .semibold)
-                .lineLimit(1)
-            Spacer(minLength: 0)
-        }
-    }
-
     /// 计数 + 动作：计数用 `info` 语义（进行中/运行中的那档色），动作用 `brand` 实底。
+    ///
+    /// 标题与图标**不在这里画**：这一列与 `native` 视图同组（`client.view.group: "hello"`），
+    /// 标题与图标由宿主页签条承担（change `add-plugin-panel-chrome-declarative` 5.1）。
     private var actionRow: some View {
         HStack(spacing: host.metric("spacing.s")) {
             KitTag(statusText, role: .info, glyph: .dot)

@@ -3,6 +3,17 @@
     <channel>
         <title>botChat</title>
         <item>
+            <title>1.1.34</title>
+            <pubDate>Sun, 29 Nov 2026 15:57:11 +0800</pubDate>
+            <link>https://github.com/feint123/botChat</link>
+            <sparkle:version>36</sparkle:version>
+            <sparkle:shortVersionString>1.1.34</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.1</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <sparkle:releaseNotesLink>https://feint123.github.io/botChat/notes/botChat-1.1.34.html</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/feint123/botChat/releases/download/updates/botChat-1.1.34.zip" length="67126619" type="application/octet-stream" sparkle:edSignature="z3yEZWsHrwNcpjDrW8mispbUJ441Cy4W4lGTJSrl6nkywuqu6LbWJf8kaQQgTKNLhJXGwXo8b+6Ommm2pbpdCA=="/>
+        </item>
+        <item>
             <title>1.1.33</title>
             <pubDate>Sat, 28 Nov 2026 15:09:39 +0800</pubDate>
             <link>https://github.com/feint123/botChat</link>
@@ -100,17 +111,6 @@
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <sparkle:releaseNotesLink>https://feint123.github.io/botChat/notes/botChat-1.1.25.html</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/feint123/botChat/releases/download/updates/botChat-1.1.25.zip" length="55441176" type="application/octet-stream" sparkle:edSignature="0uTsjhtoPElVgnRAbR1SLlvxtxYSfCUa/h3z4OYCzy9j7zgx5gDv5rZyViUa8klaC2/zY/UuImUIAbG6ruMSDg=="/>
-        </item>
-        <item>
-            <title>1.1.24</title>
-            <pubDate>Sat, 21 Nov 2026 15:26:46 +0800</pubDate>
-            <link>https://github.com/feint123/botChat</link>
-            <sparkle:version>26</sparkle:version>
-            <sparkle:shortVersionString>1.1.24</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.1</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <sparkle:releaseNotesLink>https://feint123.github.io/botChat/notes/botChat-1.1.24.html</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/feint123/botChat/releases/download/updates/botChat-1.1.24.zip" length="55353926" type="application/octet-stream" sparkle:edSignature="ZFlGyyEp/LGXVqepRtH4lcuaVCwa01YtZpySLPIWEdVDXrcx9xMGBg9ZUNunEvoQ++FnIxWLny16GzFce12pAg=="/>
         </item>
     </channel>
 </rss>

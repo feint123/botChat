@@ -62,19 +62,15 @@ final class HelloPanelInstance: NSObject, PanelInstance {
 // MARK: - 数据
 
 struct HelloModel: Equatable {
-    let title: String
     let hits: Int
 
     init(payload: PanelData) {
-        title = payload.string("title", HelloCopy.title)
         hits = payload.int("hits")
     }
 }
 
 private enum HelloCopy {
-    static let title = "Hello 原生面板"
     static let note = "这段界面由插件里的 SwiftUI 源码编译而来；数据来自服务端子进程。"
-    static let symbol = "square.stack.3d.up"
     static let hitsPrefix = "已点击"
     static let hitsSuffix = "次"
     static let pressTitle = "点我"
@@ -91,7 +87,6 @@ struct HelloView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: host.metric("spacing.s")) {
-            header
             Text(HelloCopy.note)
                 .kitText(.caption, tone: .fgSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -102,18 +97,10 @@ struct HelloView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private var header: some View {
-        HStack(spacing: host.metric("spacing.s")) {
-            Image(systemName: HelloCopy.symbol)
-                .kitText(.title, tone: .fgSecondary)
-            Text(row.title)
-                .kitText(.sectionTitle, weight: .semibold)
-                .lineLimit(1)
-            Spacer(minLength: 0)
-        }
-    }
-
     /// 计数用 `info` 语义（`status.running.*`，与按钮那条链路同源），动作用 `brand` 实底。
+    ///
+    /// 标题与图标**不在这里画**：这一视图与 `main` 同组（`client.view.group: "hello"`），
+    /// 标题与图标由宿主页签条承担（change `add-plugin-panel-chrome-declarative` 5.1）。
     private var actionRow: some View {
         HStack(spacing: host.metric("spacing.s")) {
             KitTag("\(HelloCopy.hitsPrefix) \(row.hits) \(HelloCopy.hitsSuffix)", role: .info, glyph: .dot)

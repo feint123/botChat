@@ -26,7 +26,15 @@
         "view": "run-trace",
         "title": "运行轨迹",
         "icon": "chart.bar.xaxis",
-        "render": "native"
+        "render": "native",
+        "actions": [
+          {
+            "id": "refresh",
+            "title": "刷新",
+            "icon": "arrow.clockwise",
+            "host": "refresh"
+          }
+        ]
       }
     ],
     "client.panel": {

@@ -53,6 +53,13 @@ from uuid import uuid4
 #: 数据文件（清单 `permissions.fs.read` / `permissions.fs.write` 必须与此同前缀）。
 DATA_PATH: Final[str] = "~/.botchat/todos/todos.json"
 
+#: 「清除已完成」的动作 id —— 与清单 `client.view.actions[].id` 逐字一致。面板侧已不
+#: 持有该 id：按钮由宿主按清单画在 header 操作簇里，插件只认它上行时带的 `node_id`。
+CLEAR_DONE_ACTION: Final[str] = "clearDone"
+
+#: 宿主上行 header 操作簇动作时的节点 id 形态（`_chrome.action.<id>`）。
+CHROME_ACTION_CLEAR_DONE: Final[str] = "_chrome.action." + CLEAR_DONE_ACTION
+
 #: 设置区面板的标题（标题是插件资产，不是通用 UI 文案，故随 data 下发）。
 SETTINGS_TITLE: Final[str] = "待办清单"
 
@@ -447,7 +454,10 @@ def _handle_node(
         title = _as_text(arguments.get("title")) or _as_text(values.get("newTitle"))
         error = add_todo(_todos, title)
         return error if error is not None else _persist()
-    if node_id == "clearDone":
+    # 「清除已完成」是**清单声明**的 header 操作簇动作：宿主上行 `_chrome.action.clearDone`，
+    # `node_id` 原样透传（`docs/extension-panel-native.md` §14.3）。无前缀的 `clearDone` 是同一个
+    # 已声明动作的短名（老快照 / 直接调 `view_main` 的测试走这条），两者是同一件事，不是两个分支。
+    if node_id in (CHROME_ACTION_CLEAR_DONE, CLEAR_DONE_ACTION):
         removed = clear_done(_todos)
         if removed == 0:
             return "没有已完成的待办"
@@ -467,8 +477,11 @@ def _handle_node(
 def view_main(payload: dict[str, object]) -> dict[str, object]:
     """`panel` 视图（`render: native`）：交互先执行动作，再回整份新 data。
 
-    `refresh` 是面板唯一一个**不改数据只重读盘**的动作：丢掉内存缓存重新解析文件。
-    没有它，面板一旦拿着旧快照就只能等插件重启（原生面板不自己能取数）。
+    `refresh` 分支是「丢掉内存缓存重新解析文件」。**面板 header 操作簇里那枚刷新钮不再走它**：
+    它是清单声明的宿主 chore（`actions[].host = "refresh"`），服务端强制重渲染、不调用任何
+    handler，所以它拿到的仍是缓存里那份。这条分支保留的理由有两条：`settings.section` 的刷新钮
+    仍上行 `nodeId = "refresh"`（该 slot 不绘制 chrome 动作簇），且旧的快照 / 直接调用
+    `view_main` 的测试也走它。
     """
     _ensure_loaded()
     notice = _notice

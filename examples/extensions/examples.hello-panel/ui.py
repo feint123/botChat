@@ -55,7 +55,10 @@ def _instance_key(payload: dict[str, Any]) -> str:
 
 
 def render_main(payload: dict[str, Any]) -> dict[str, Any]:
-    """`panel` 挂载点的 view：标题 + 计数 + 一个动作 + 一个开关。
+    """`panel` 挂载点的 view：实例键 + 计数 + 一个动作 + 一个开关。
+
+    **不产标题**：这张面板与 `native` 同组（清单 `group: "hello"`），标题与图标由
+    宿主页签条取 `client.view.title` / `icon`（change `add-plugin-panel-chrome-declarative`）。
 
     `hits` 是「这个实例被点了几次」——它是**动作真的跑到了插件**的证据：点一次 → `hits +1`
     → 新数据 → 面板按新值重画，屏幕上的数字才会变。
@@ -66,7 +69,6 @@ def render_main(payload: dict[str, Any]) -> dict[str, Any]:
     if payload.get("nodeId") == "press":
         _bump(instance_key)
     return {
-        "title": "Hello 面板",
         "instance": instance_key or "（未提供实例键）",
         "hits": _hits(instance_key),
         "verbose": _flag(payload, "verbose"),
@@ -98,17 +100,17 @@ def render_settings(payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def render_native(payload: dict[str, Any]) -> dict[str, Any]:
-    """`native` 挂载点的 view：与 `main` 同为面板形态，但只有标题与计数。
+    """`native` 挂载点的 view：与 `main` 同为面板形态，但只有说明与计数。
 
     这两条并排存在是有意的：同一个插件、同一份 `server.ui` 入口，两个 view 各有一份
     包内面板源码（`Panels/HelloMain.swift` / `Panels/Hello.swift`），用来演示
-    「一个视图一份面板产物」——一个编译产物只暴露一个入口符号。
+    「一个视图一份面板产物」——一个编译产物只暴露一个入口符号；两者同组后，
+    宿主把它们画成一列的两个页签（标题取各自的 `client.view.title`）。
     """
     instance_key = _instance_key(payload)
     if payload.get("nodeId") == "press":
         _bump(instance_key)
     return {
-        "title": "Hello 原生面板",
         "hits": _hits(instance_key),
     }
 

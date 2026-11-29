@@ -109,6 +109,12 @@ struct TraceSpan: Identifiable, Equatable {
     enum Kind: Equatable { case turn, subagent, tool }
 
     let id: String
+    /// 这次调用的身份（工具载荷的 `id`）：下钻详情要把它原样送回服务端。
+    ///
+    /// 三层同形但只有工具行带它：轮 / 子代理载荷里没有调用身份，`make` 就留空串。
+    /// 空串在这里是**有判别力的**取值（= 没有下钻语义），故不用可选类型 —— 视图侧
+    /// 只需一次 `isEmpty`，不必面对「有 callId 但它是空的」这第三种状态。
+    let callId: String
     let kind: Kind
     let name: String
     /// 服务端拼的短标签（「工具名 + 参数摘要」）。展示时用 `brief`。
@@ -187,6 +193,74 @@ struct RunTraceCodec {
     }
 }
 
+/// 一次下钻的详情（`data.drill`）。
+///
+/// 与 `shape` **平行**：`drill` 是「用户点了某条工具」这一件事的结果，任何一个形状下都可能
+/// 在场（`.runs` 时才有得点，但重渲染那一刻形状也可能翻成 `.invalid`）。塞进 `Shape` 会
+/// 把「六种形状」这个假事实引入解码层，故它是独立可选字段。
+struct RunTraceDrill: Equatable {
+    /// 服务端能否给详情。`false` 时 `reason` 是**中文原因**，面板原样展示、不重算。
+    let available: Bool
+    let reason: String
+    /// 这次详情对应的调用身份：视图用它做「已关闭」判别（不靠本地临时态扛重渲染）。
+    let callId: String
+    let name: String
+    let status: RunTraceStatus
+    let startedAt: Date?
+    /// 缺席即进行中（与 `runs` 里 `endedAt` 同一纪律：缺席 ≠ 空串）。
+    let endedAt: Date?
+    let durationMs: Int?
+    /// 完整入参原文（已掩码）。服务端给的已经是**截断后**的正文，总字符数另给。
+    let args: String
+    let argsTruncated: Bool
+    let argsChars: Int
+    let result: String
+    /// 区分「没有结果行」与「结果就是空串」：前者写「尚无返回」，后者照实显示空正文。
+    let hasResult: Bool
+    let resultTruncated: Bool
+    let resultChars: Int
+
+    init?(_ payload: PanelData) {
+        // `available` 缺键按 `true` 兜：它是服务端的**否定**判定（只有拒绝时才显式写 false），
+        // 缺键当 false 会把一次成功的下钻整体降级成警告块。
+        available = payload.bool("available", true)
+        reason = payload.string("reason")
+        callId = payload.string("callId")
+        name = payload.string("name")
+        status = RunTraceStatus(raw: payload.string("status"))
+        let codec = RunTraceCodec()
+        startedAt = codec.date(payload.string("startedAt"))
+        endedAt = codec.date(payload.string("endedAt"))
+        durationMs = (payload.raw["durationMs"] as? NSNumber)?.intValue
+        args = payload.string("args")
+        argsTruncated = payload.bool("argsTruncated")
+        argsChars = payload.int("argsChars")
+        result = payload.string("result")
+        hasResult = payload.bool("hasResult")
+        resultTruncated = payload.bool("resultTruncated")
+        resultChars = payload.int("resultChars")
+        // 一条既没名字又没 callId 的**可用** drill 是无主载荷（形状脏了）：整条丢弃比渲染一张
+        // 空卡诚实。`available == false` 不参与这条判别 —— 那时内容就是 `reason`，即便身份
+        // 缺失也必须把原因显示出来（不可用 MUST NOT 空白）。
+        if available && callId.isEmpty && name.isEmpty { return nil }
+    }
+
+    /// 详情区顶部的时间区间：**到秒**（与轮头的 `HH:mm` 不同）。
+    ///
+    /// 轮头要秒是因为它要在 420pt 宽里跟摘要抢位置；详情区是单条调用的「身份证」，
+    /// 同一轮里同名工具可以相隔十几秒连着跑，只到分钟就分不出是哪一次。
+    var rangeText: String {
+        guard startedAt != nil || endedAt != nil else { return RunTraceCopy.unknownTime }
+        let codec = RunTraceCodec()
+        let start = codec.clockText(startedAt)
+        let end = endedAt == nil ? RunTraceCopy.statusRunning : codec.clockText(endedAt)
+        return start + "–" + end
+    }
+
+    /// 时长：与轮头同一套文案，`durationMs` 缺席同样老实写「—」。
+    var durationText: String { RunTraceCopy.durationText(durationMs) }
+}
+
 /// 面板的完整解码结果：五种形状互不冒充。
 struct RunTraceModel: Equatable {
     enum Shape: Equatable {
@@ -204,6 +278,8 @@ struct RunTraceModel: Equatable {
     /// 插件拼好的裁剪 / 分页提示（空串 = 无提示）。口径只在服务端一侧，面板不重算。
     let notice: String
     let shape: Shape
+    /// 下钻详情：键**缺席**即 `nil`（没请求过）。与 `shape` 平行，不是第六种形状。
+    let drill: RunTraceDrill?
 
     static let waiting = RunTraceModel(shape: .waiting)
 
@@ -212,12 +288,16 @@ struct RunTraceModel: Equatable {
         summary = ""
         notice = ""
         self.shape = shape
+        drill = nil
     }
 
     init(_ payload: PanelData) {
         title = payload.string("title", RunTraceCopy.fallbackTitle)
         summary = payload.string("summary")
         notice = payload.string("notice")
+        // 缺席 = 没下钻过。MUST NOT 把 `{}` / `null` 也当「有一次下钻」：那会渲染一张
+        // 没有主语的空详情卡。`object(_:)` 对这两种形态都返 nil，正好是需要的语义。
+        drill = payload.object("drill").flatMap(RunTraceDrill.init)
 
         guard let raw = payload.raw["runs"] else {
             // `available: false` 是插件**自己给出的可判定空**（读口拒绝 / 不可用），
@@ -290,16 +370,25 @@ extension TraceSpan {
         return make(
             payload, id: "tool:" + name + "@" + payload.string("startedAt"), kind: .tool,
             name: name, label: payload.string("label"), total: 1,
-            truncated: 0, hidden: 0, tools: [], subs: []
+            truncated: 0, hidden: 0, tools: [], subs: [],
+            // 下钻的唯一凭据。取不到就留空串（行不可点），MUST NOT 拿 `span.id` 顶替：
+            // 那是本文件拼的展示身份（`tool:name@startedAt`），服务端认不出。
+            //
+            // 键名是 `callId` 而不是上游读口的 `id`：`ui.py` 是**重新投影层**，它把上游的
+            // `tools[].id` 改名成 `callId` 再下发（`_decode_layer`）。这里读投影层的键 ——
+            // 读上游的 `id` 会恒取到空串，于是每条工具都不可点，而编译与测试全绿，只在真机
+            // 点击时才暴露。
+            callId: payload.string("callId")
         )
     }
 
     private static func make(
         _ payload: PanelData, id: String, kind: Kind, name: String, label: String,
-        total: Int, truncated: Int, hidden: Int, tools: [TraceSpan], subs: [TraceSpan]
+        total: Int, truncated: Int, hidden: Int, tools: [TraceSpan], subs: [TraceSpan],
+        callId: String = ""
     ) -> TraceSpan {
         TraceSpan(
-            id: id, kind: kind, name: name, label: label,
+            id: id, callId: callId, kind: kind, name: name, label: label,
             status: RunTraceStatus(raw: payload.string("status")),
             startedAt: codec.date(payload.string("startedAt")),
             endedAt: codec.date(payload.string("endedAt")),
@@ -317,10 +406,6 @@ extension TraceSpan {
 
 enum RunTraceCopy {
     static let fallbackTitle = "运行轨迹"
-    static let symbol = "chart.bar.xaxis"
-    static let refreshTitle = "刷新轨迹"
-    /// 刷新节点 id：服务端把任何 action 都交给同一个视图 handler，故只需一个稳定串。
-    static let refreshNode = "refresh"
     static let statusRunning = "进行中"
     static let statusOK = "成功"
     static let statusFailed = "失败"
@@ -334,8 +419,62 @@ enum RunTraceCopy {
     static let unavailableSymbol = "eye.slash"
     static let invalidDetail = "载荷里没有可读的轨迹清单（缺 runs）；点刷新重新拉一帧。"
 
+    // MARK: 下钻详情（点击工具行 → 入参 / 返回原文）
+
+    /// 下钻节点的 id。服务端不校验内容（它只是插件用来分辨控件的标签），故只需一个稳定串。
+    /// 刷新不进插件（宿主 chore `_chrome.refresh`），故这里只剩「换详情主体」这一种动作。
+    static let drillNode = "drill"
+    /// `arguments` 里的唯一键名（与冻结契约逐字一致）。
+    static let drillCallIDKey = "callId"
+    static let drillArgsTitle = "入参"
+    static let drillResultTitle = "返回"
+    static let drillCloseTitle = "关闭详情"
+    static let drillEmptyArgs = "这条调用没有入参"
+    static let drillPendingResult = "尚无返回（进行中）"
+    /// `hasResult == true` 但正文为空：这是**真的空返回**，与「进行中」是两件事。
+    static let drillEmptyResult = "（返回为空）"
+
+    /// 截断说明：原文总字符数由服务端给（截断前），面板不数已下发的字符数冒充总数。
+    static func drillTruncated(_ chars: Int) -> String {
+        "已截断，原文 \(chars) 字符"
+    }
+
+    /// 工具行的无障碍文案：说清「点了会看哪一条的详情」。
+    ///
+    /// 只画名称的按钮对读屏是哑的（同 `KitButton` 的 icon 形态必填 `label` 的理由）；
+    /// 中文标点也收在这里，视图里只留结构。
+    static func drillRowLabel(_ name: String, _ status: String) -> String {
+        "\(name)，\(status)，点开查看入参与返回"
+    }
+
+    /// 详情区标题：工具名。
+    ///
+    /// 状态**不拼进这句**：它由标题左侧的状态点表达（与轨迹行同一套点色），拼成一句
+    /// 就只能整句同色，而「这条是失败的」正是详情区最该一眼看出来的信息。
+    /// 名字为空时才用兜底词 —— 那说明服务端只肯给 callId，不给名字。
+    static func drillTitle(_ name: String) -> String { name.isEmpty ? "工具调用" : name }
+
     /// spec 硬要求的最窄条宽（2pt）：再短的条也要点得到、看得见。
     static let minBarWidth: CGFloat = 2
+
+    /// 详情区里「入参 / 返回」两个正文块的高度上限，单位是 `spacing.l`（14pt）的倍数。
+    ///
+    /// 为什么钉死上限而不是让内容决定：详情区在 `ledger` **之上**、同在一个纵向 `VStack` 里，
+    /// 它的高度直接挤占轨迹列表。一条 `execute` 的返回原文可达数万字符，不封顶就是「点了看
+    /// 详情、点过的行反而被顶出视野」。
+    ///
+    /// 为什么是 5 倍：详情区的上界可以逐项算出来（数值取自 `PanelHostMetrics.metric` 的
+    /// 真实档位：`spacing.xs`=4 / `spacing.s`=6 / `spacing.l`=14 / `row.height`=30）——
+    /// 头部 30 + 两个块间隙（2×6=12）
+    /// + 两个块（标题行约 17 + 4 + 正文 5×14=70，各 91）×2 = 182
+    /// + 外层上下内边距（2×6=12），合计 **≈ 236pt**。
+    ///
+    /// 面板列在正常窗口下高度 ≥ 600pt，扣掉面板内边距（`spacing.m`×2=20）与 header
+    /// （只剩 summary 行，约 20–40pt —— 标题行归宿主 chrome 行、不在内容区）后，
+    /// `ledger` 仍剩 **≥ 310pt**：够放总览卡
+    /// 与七行折叠轮，「点的那一行」不会因为自己打开了详情而被顶出视野。
+    /// 关键性质是**与正文长度无关** —— 它是一条能算的预算，不是「大概不会太高」。
+    static let drillBodyHeightUnits: CGFloat = 5
 
     /// 计数段的段间分隔符（原型 `.ov-head` 的 `<span>·</span>`）。全文件只用这一处。
     static let countSeparator = "·"
@@ -481,6 +620,13 @@ struct RunTraceView: View {
     /// 故展开态跟着留下。
     @State private var openTurns: Set<String>
     @State private var openSubs: Set<String>
+    /// 用户手动关掉的那条详情的 `callId`。
+    ///
+    /// 关掉详情 **不能只靠一个 Bool**：关闭本身只是上行动作之外的一件事，服务端重渲染会
+    /// 把同一份 `drill` 原样带回来，一个 Bool 会在下一次渲染时被新视图重置成「显示」。
+    /// 记 callId 则天然对齐：同一 `callId` → 保持关闭；换了一条 → 自然重新展开（用户刚
+    /// 点了另一行，这正是期望行为）。
+    @State private var closedDrill: String?
 
     /// 初值可注入：卸下 `@State` 的默认空集，验收渲染才能拍到展开态的那两层容器。
     /// 生产路径（`RunTracePanel`）不传，行为与写死空集完全一致。
@@ -496,18 +642,25 @@ struct RunTraceView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: host.metric("spacing.s")) {
+            // header（摘要 + 提示）留在顶部（本 VStack 仍是 `.topLeading`）；占位与警告走
+            // `centered`：它们吃满 header 之下的剩余空间并在其中居中，而不是贴左上角。
             header
+            // 详情区在 header 之下、ledger 之上：它与形状**无关**（`drill` 是平行字段），
+            // 故不放进 switch 的任一分支 —— 否则任何形状变化都会把用户正在看的详情弄没。
+            drillSection
             switch model.shape {
             case .waiting:
-                placeholder(RunTraceCopy.waitingText, RunTraceCopy.emptySymbol)
+                centered(placeholder(RunTraceCopy.waitingText, RunTraceCopy.emptySymbol))
             case let .runs(turns):
                 ledger(turns)
             case .empty:
-                placeholder(RunTraceCopy.emptyTitle, RunTraceCopy.emptySymbol)
+                centered(placeholder(RunTraceCopy.emptyTitle, RunTraceCopy.emptySymbol))
             case let .unavailable(reason):
-                placeholder(RunTraceCopy.unavailableTitle, RunTraceCopy.unavailableSymbol, reason)
+                centered(
+                    placeholder(RunTraceCopy.unavailableTitle, RunTraceCopy.unavailableSymbol, reason)
+                )
             case .invalid:
-                KitNotice(RunTraceCopy.invalidDetail, severity: .warning)
+                centered(KitNotice(RunTraceCopy.invalidDetail, severity: .warning))
             }
         }
         .padding(host.metric("spacing.m"))
@@ -527,19 +680,14 @@ struct RunTraceView: View {
             .joined(separator: "；")
     }
 
+    /// 摘要留在内容区（它是内容）；**标题与图标归宿主 chrome 行**，本面板 MUST NOT 再画一遍 ——
+    /// 画了就是双层 header：这一列的头由 `ExtensionPanelColumn` 画一条，图标取清单
+    /// `client.view.icon`、标题取 `client.view.title`（`docs/extension-panel-native.md` §14.5
+    /// 「一条列只有一条宿主 chrome 行」）。
+    /// 刷新钮**也不在这里**：它是可点的东西，归宿主画的 header 操作簇（清单 `client.view.actions`，
+    /// change `add-plugin-panel-chrome-declarative` 5.2）。MUST NOT 再自绘一枚同义按钮。
     private var header: some View {
         VStack(alignment: .leading, spacing: host.metric("spacing.xs")) {
-            HStack(spacing: host.metric("spacing.s")) {
-                Image(systemName: RunTraceCopy.symbol).kitText(.title, tone: .fgSecondary)
-                Text(model.title).kitText(.sectionTitle, weight: .semibold).lineLimit(1)
-                Spacer(minLength: 0)
-                KitButton(icon: "arrow.clockwise", label: RunTraceCopy.refreshTitle) {
-                    // 唯一写方向动作：宿主生成幂等 action_id → 服务端重渲染 → 新 `rev`。
-                    host.dispatch(RunTraceCopy.refreshNode, [:])
-                }
-                .kitButtonEmphasis(.plain)
-                .kitButtonSize(.small)
-            }
             if !model.summary.isEmpty {
                 Text(model.summary).kitText(.annotation, tone: .fgTertiary).lineLimit(1)
             }
@@ -548,6 +696,115 @@ struct RunTraceView: View {
             if !noticeOnly.isEmpty {
                 KitNotice(noticeOnly, severity: .info)
             }
+        }
+    }
+
+    // MARK: 下钻详情
+
+    /// 详情区：`drill` 缺席、或用户已关掉这条时整个区域不出现。
+    ///
+    /// 用 `@ViewBuilder` 而不是返回 `some View` 的 if-else：缺席时要「什么都不占」，
+    /// 而不是一张空容器（空容器仍吃掉 `VStack` 的一档间距）。
+    @ViewBuilder
+    private var drillSection: some View {
+        if let drill = model.drill, drill.callId != closedDrill {
+            VStack(alignment: .leading, spacing: host.metric("spacing.s")) {
+                drillHeader(drill)
+                if drill.available {
+                    drillBlock(RunTraceCopy.drillArgsTitle, drill.args,
+                               truncated: drill.argsTruncated, chars: drill.argsChars,
+                               emptyText: RunTraceCopy.drillEmptyArgs)
+                    drillResultBlock(drill)
+                } else {
+                    // 不可用时 MUST NOT 空白：服务端给的中文原因就是内容。
+                    KitNotice(drill.reason, severity: .warning)
+                }
+            }
+            .padding(host.metric("spacing.s"))
+            .kitSurface(.card)
+        }
+    }
+
+    /// 详情区头部：名称 + 状态点 + 时间 + 时长，右端是关闭。
+    private func drillHeader(_ drill: RunTraceDrill) -> some View {
+        HStack(spacing: host.metric("spacing.s")) {
+            statusDot(drill.status)
+            Text(RunTraceCopy.drillTitle(drill.name))
+                .kitText(.caption, weight: .semibold, tone: .fgSecondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+            mono(drill.rangeText)
+            mono(drill.durationText)
+            Spacer(minLength: host.metric("spacing.s"))
+            KitButton(icon: "xmark", label: RunTraceCopy.drillCloseTitle) {
+                // 只记「关掉哪一条」：同一 `callId` 的重渲染保持关闭，换一条自然重新展开。
+                closedDrill = drill.callId
+            }
+            .kitButtonEmphasis(.plain)
+            .kitButtonSize(.small)
+        }
+        .frame(minHeight: host.metric("row.height"), alignment: .leading)
+    }
+
+    /// 返回块：`hasResult == false` 时是「尚无返回（进行中）」，不是空正文块。
+    @ViewBuilder
+    private func drillResultBlock(_ drill: RunTraceDrill) -> some View {
+        if drill.hasResult {
+            drillBlock(RunTraceCopy.drillResultTitle, drill.result,
+                       truncated: drill.resultTruncated, chars: drill.resultChars,
+                       emptyText: RunTraceCopy.drillEmptyResult)
+        } else {
+            VStack(alignment: .leading, spacing: host.metric("spacing.xs")) {
+                drillCaption(RunTraceCopy.drillResultTitle, truncated: false, chars: 0)
+                Text(RunTraceCopy.drillPendingResult)
+                    .kitText(.annotation, tone: .fgTertiary)
+            }
+        }
+    }
+
+    /// 一段原文（入参与返回共用）：标题 + 截断说明 + 可滚可选的等宽正文。
+    private func drillBlock(
+        _ title: String, _ text: String,
+        truncated: Bool, chars: Int, emptyText: String
+    ) -> some View {
+        VStack(alignment: .leading, spacing: host.metric("spacing.xs")) {
+            drillCaption(title, truncated: truncated, chars: chars)
+            // 高度上限由 `RunTraceCopy.drillBodyHeightUnits`（`spacing.l` 的倍数）派生。
+            //
+            // 注意 `ScrollView` 在滚动轴上是**贪心**的：给了上限它就会吃掉上限，哪怕正文只有
+            // 一行。这里刻意接受这个「短正文也占满」的代价 —— 换来的是一个与内容长度无关的
+            // 确定高度预算，详情区不可能因为某次超长返回把 `ledger` 挤出去。反过来（让高度随
+            // 内容伸缩）需要自量文本高度，那是给标题行加计量器，收益只有几十 pt。
+            ScrollView {
+                Text(text.isEmpty ? emptyText : text)
+                    // `.mono` 就是 Kit 现成的等宽档（`KitText.swift` 里 `case .mono,
+                    // .monoSmall: design = .monospaced`），故不需要自造 `Font.system(design:)`，
+                    // 也不需要新增 Kit 档位。
+                    .kitText(.mono, tone: .fgSecondary)
+                    // 入参 / 返回是**原文**：换行必须保留（JSON 的缩进是它的可读性来源），
+                    // 故不设 `lineLimit`、不截断尾部。
+                    .textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(host.metric("spacing.xs"))
+            }
+            .frame(maxHeight: host.metric("spacing.l") * RunTraceCopy.drillBodyHeightUnits)
+            .background(
+                RoundedRectangle(cornerRadius: host.metric("radius.s"), style: .continuous)
+                    .fill(host.panelColor(KitRole.bgSurfaceSunken.rawValue))
+            )
+        }
+    }
+
+    /// 块标题行：标题 + （截断时）截断说明。
+    private func drillCaption(_ title: String, truncated: Bool, chars: Int) -> some View {
+        HStack(spacing: host.metric("spacing.s")) {
+            Text(title).kitText(.annotation, weight: .semibold, tone: .fgSecondary)
+            if truncated {
+                Text(RunTraceCopy.drillTruncated(chars))
+                    .kitText(.annotation, tone: .fgTertiary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
         }
     }
 
@@ -682,7 +939,7 @@ struct RunTraceView: View {
                 if child.kind == .subagent {
                     subagentBlock(child, turn: turn)
                 } else {
-                    recordRow(child, turn: turn, isChild: false)
+                    recordRowItem(child, turn: turn, isChild: false)
                 }
             }
             if turn.truncatedTools > 0 {
@@ -788,7 +1045,8 @@ struct RunTraceView: View {
             .buttonStyle(.plain)
 
             if isOpen {
-                ForEach(sub.tools) { recordRow($0, turn: turn, isChild: true) }
+                // 子代理**下面的工具行**照样可下钻；只有子代理行本身不同（它在自己的 Button 里）。
+                ForEach(sub.tools) { recordRowItem($0, turn: turn, isChild: true) }
             }
             if hidden > 0 || sub.tools.count > 3 {
                 // 分组控件仍留 4pt 左内边距（原型 `.more-btn{padding:4px}`）；
@@ -819,6 +1077,39 @@ struct RunTraceView: View {
     }
 
     // MARK: 一条记录
+
+    /// 工具行才有下钻语义：包一层 `Button`；其余行（以及没有 `callId` 的工具行）原样返回。
+    ///
+    /// 为什么是独立包装函数而不是 `recordRow` 的一个 `isClickable` 参数：子代理行**已经在**
+    /// 自己的 `Button` 里（点它展开 / 收起明细），若由 `recordRow` 内层再包一个 `Button`，
+    /// 子代理行就成了「按钮套按钮」—— SwiftUI 只会把点击交给内层，展开语义被静默吃掉。
+    /// 把「可点」留在这个包装层，`recordRow` 就始终是纯视觉行，两种调用方各拿各的语义。
+    @ViewBuilder
+    private func recordRowItem(_ span: TraceSpan, turn: TraceSpan, isChild: Bool) -> some View {
+        if span.kind == .tool && !span.callId.isEmpty {
+            Button {
+                // 只在「重新点开被我关掉的那一条」时松开记忆（否则关掉 A 再点 A 会因为
+                // `callId` 没变而静默不显示，用户会以为点击失效）。
+                //
+                // 不无条件清空：点另一条 B 时 `drill` 里还躺着 A 的旧载荷，一清空就会在
+                // 服务端答复之前把 A 的详情闪出来一下 —— 那个区块此刻已不属于用户的意图。
+                if closedDrill == span.callId { closedDrill = nil }
+                // 下钻：`nodeId` 只用来分辨控件，`arguments` 里唯一键是调用身份。
+                host.dispatch(
+                    RunTraceCopy.drillNode,
+                    [RunTraceCopy.drillCallIDKey: span.callId] as NSDictionary
+                )
+            } label: {
+                // `recordRow` 自带的 `.contentShape(Rectangle())` 落在 label 内容上，
+                // 故整行（含时长条背景与名称列内边距）仍是可点区，包一层 Button 不会缩小它。
+                recordRow(span, turn: turn, isChild: isChild)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(RunTraceCopy.drillRowLabel(span.name, span.status.text))
+        } else {
+            recordRow(span, turn: turn, isChild: isChild)
+        }
+    }
 
     private func recordRow(_ span: TraceSpan, turn: TraceSpan, isChild: Bool) -> some View {
         HStack(spacing: host.metric("spacing.s")) {
@@ -908,11 +1199,19 @@ struct RunTraceView: View {
     // MARK: 占位（不空白）
 
     private func placeholder(_ title: String, _ symbol: String, _ detail: String? = nil) -> some View {
+        // 不再自己钉 `.leading`：占位块只报内容尺寸，落位交给 `centered`（否则内层先被拉成
+        // 整宽左对齐块，外层再怎么居中也是贴着左边的块）。宽度由外层提出，长描述仍按内容换行。
         KitEmptyState(
             title: title,
             systemImage: symbol,
             description: (detail?.isEmpty ?? true) ? nil : detail
         )
-        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// 占位块在「header 之下的剩余空间」里水平 + 垂直居中。
+    ///
+    /// 只用布局修饰符：不申请固定尺寸，间距仍全部来自 `host.metric(...)` 的既有档位。
+    private func centered<V: View>(_ content: V) -> some View {
+        content.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
     }
 }

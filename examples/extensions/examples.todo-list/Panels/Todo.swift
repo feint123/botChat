@@ -103,9 +103,10 @@ struct TodoPanelModel: Equatable {
 
 enum TodoPanelCopy {
     // 节点 id 与实参键：与 `plugin.py` 的 `nodeId` 判定 / `arguments` 读取逐字一致。
-    static let refreshNode = "refresh"
+    // 「刷新」与「清除已完成」**不在这里**：前者是宿主 chore（清单 `actions[].host: "refresh"`），
+    // 后者是清单声明的插件动作（`actions[].id: "clearDone"`）—— 两者都由宿主画在 header 的
+    // 操作簇里并上行，面板侧没有可写的节点 id（`docs/extension-panel-native.md` §十四）。
     static let addNode = "add"
-    static let clearDoneNode = "clearDone"
     static let addTitleKey = "title"
     static func toggleNode(_ id: String) -> String { "toggle:" + id }
     static func removeNode(_ id: String) -> String { "remove:" + id }
@@ -155,21 +156,16 @@ struct TodoPanelView: View {
         .background(palette.color(.bgCanvas))
     }
 
-    // MARK: 工具行（列头已有标题，这里只放计数与刷新）
+    // MARK: 工具行（列头已有标题，这里只放计数）
 
+    /// 只放计数：计数随 `data` 变，属**状态展示**（`docs/extension-panel-native.md` §十四的分界线：
+    /// 文本可以进 `data`，可点的东西不行）。刷新钮不在内容区 —— 它是宿主 chore，声明在清单
+    /// `client.view.actions`（`host: "refresh"`），由宿主画在 header 的操作簇里。
     private var toolRow: some View {
         HStack(spacing: host.metric("spacing.s")) {
             KitTag("\(model.openCount) \(TodoPanelCopy.openTitle)", role: .info, glyph: .symbol("circle.dashed"))
             KitTag("\(model.doneCount) \(TodoPanelCopy.doneTitle)", role: .success, glyph: .symbol("checkmark"))
             Spacer(minLength: 0)
-            KitButton(icon: "arrow.clockwise", label: "重新读取待办文件", help: "重新读取文件") {
-                // 面板不自己取数：重读盘是插件侧的事，这里只上报意图。
-                host.dispatch(TodoPanelCopy.refreshNode, NSDictionary())
-            }
-            // 密集行内动作统一走 `.plain`（无底无框、hover 浮 `bg.selectionEmphasis`）：
-            // 工具行里只有两枚 `KitTag`，描边档会读成「和主行动一个量级」。
-            .kitButtonEmphasis(.plain)
-            .kitButtonSize(.mini)
         }
         .padding(.horizontal, host.metric("spacing.m"))
         .padding(.vertical, host.metric("spacing.s"))
@@ -220,7 +216,7 @@ struct TodoPanelView: View {
 
     @ViewBuilder
     private var openSection: some View {
-        sectionHeader(TodoPanelCopy.openTitle, count: model.openCount, role: .info) { EmptyView() }
+        sectionHeader(TodoPanelCopy.openTitle, count: model.openCount, role: .info)
         if model.openRows.isEmpty {
             KitEmptyState(
                 title: "没有未完成的待办",
@@ -242,13 +238,10 @@ struct TodoPanelView: View {
     @ViewBuilder
     private var doneSection: some View {
         if !model.doneRows.isEmpty {
-            sectionHeader(TodoPanelCopy.doneTitle, count: model.doneCount, role: .success) {
-                KitButton("清除已完成", tone: .neutral, leadingIcon: "trash", help: "删除全部已完成的待办") {
-                    host.dispatch(TodoPanelCopy.clearDoneNode, NSDictionary())
-                }
-                .kitButtonEmphasis(.plain)
-                .kitButtonSize(.mini)
-            }
+            // 段头只留标题 + 计数：「清除已完成」是可点的动作，按同一分界线迁到清单
+            // `actions`（`id: "clearDone"`，无 `host` ⇒ 插件动作），宿主在 header 操作簇里
+            // 画出它并上行 `_chrome.action.clearDone`，插件侧 `_handle_node` 认这个 id。
+            sectionHeader(TodoPanelCopy.doneTitle, count: model.doneCount, role: .success)
             ForEach(model.doneRows.indices, id: \.self) { index in
                 rowCard(model.doneRows[index], done: true)
             }
@@ -259,18 +252,12 @@ struct TodoPanelView: View {
         }
     }
 
-    private func sectionHeader<Accessory: View>(
-        _ title: String,
-        count: Int,
-        role: KitTagRole,
-        @ViewBuilder trailing: () -> Accessory
-    ) -> some View {
+    private func sectionHeader(_ title: String, count: Int, role: KitTagRole) -> some View {
         HStack(spacing: host.metric("spacing.s")) {
             Text(title)
                 .kitText(.meta, weight: .semibold, tone: .fgSecondary)
             KitTag(count, role: role)
             Spacer(minLength: 0)
-            trailing()
         }
         .padding(.top, host.metric("spacing.xs"))
     }

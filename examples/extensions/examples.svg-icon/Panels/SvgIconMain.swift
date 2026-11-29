@@ -86,7 +86,6 @@ private enum SvgIconMainCopy {
     static let unknownIcon = "（data 里没给图标文件）"
     static let eyebrow = "client.view.icon"
     static let originalTint = "original"
-    static let symbol = "photo"
     static let tintSymbol = "circle.lefthalf.filled"
 }
 
@@ -98,7 +97,21 @@ struct SvgIconMainView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: host.metric("spacing.s")) {
-            header
+            // tint 徽标是**状态展示**（随 `data` 变），按 §十四 的分界线留在内容区。
+            // 语义档从 tint 事实映射：`original` 保留插件自带色（深色主题下可能不可见），
+            // `template` 由宿主按面着色，是安全的缺省。
+            //
+            // **标题与图标不在这里画**：这一列的头由宿主的 chrome 行承担 —— 图标取清单
+            // `client.view.icon`（本样例就是 `Icons/mark.svg`），标题取 `client.view.title`。
+            // 内容区再画一遍「同一个标题」就是双层 header（`docs/extension-panel-native.md`
+            // §14.5「一条列只有一条宿主 chrome 行」）。
+            if !row.tint.isEmpty {
+                KitTag(
+                    row.tint,
+                    role: row.tint == SvgIconMainCopy.originalTint ? .info : .neutral,
+                    glyph: .symbol(SvgIconMainCopy.tintSymbol)
+                )
+            }
             Text(row.summary)
                 .kitText(.caption, tone: .fgSecondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -110,26 +123,6 @@ struct SvgIconMainView: View {
         }
         .padding(host.metric("spacing.m"))
         .frame(maxWidth: .infinity, alignment: .topLeading)
-    }
-
-    private var header: some View {
-        HStack(spacing: host.metric("spacing.s")) {
-            Image(systemName: SvgIconMainCopy.symbol)
-                .kitText(.meta, tone: .fgSecondary)
-            Text(row.title)
-                .kitText(.sectionTitle, weight: .semibold)
-                .lineLimit(1)
-            Spacer(minLength: 0)
-            if !row.tint.isEmpty {
-                // 语义档从 tint 事实映射：`original` 保留插件自带色（深色主题下可能不可见），
-                // `template` 由宿主按面着色，是安全的缺省。
-                KitTag(
-                    row.tint,
-                    role: row.tint == SvgIconMainCopy.originalTint ? .info : .neutral,
-                    glyph: .symbol(SvgIconMainCopy.tintSymbol)
-                )
-            }
-        }
     }
 
     /// 图标文件路径：面板只展示「用了哪个包内文件」这一条事实，不自己读盘。

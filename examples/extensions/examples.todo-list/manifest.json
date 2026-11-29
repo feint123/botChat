@@ -59,7 +59,20 @@
         "title": "待办清单",
         "icon": "checklist",
         "priority": 20,
-        "render": "native"
+        "render": "native",
+        "actions": [
+          {
+            "id": "refresh",
+            "title": "刷新",
+            "icon": "arrow.clockwise",
+            "host": "refresh"
+          },
+          {
+            "id": "clearDone",
+            "title": "清除已完成",
+            "icon": "trash"
+          }
+        ]
       },
       {
         "slot": "settings.section",

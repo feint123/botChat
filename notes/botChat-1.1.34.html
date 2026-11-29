@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.34</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.34</h1>
+<p>本版补齐首次上手引导与人格设置页，插件面板改为按分组成列呈现，并修复旁白在部分场景下「整段蹦出」而非逐帧出现的观感问题。</p>
+<h2>功能新增</h2>
+<ul>
+  <li>首次启动会出现全屏引导页，列出上手三件事、可跳过；此后退为会话空态清单卡，当凭据、已入池模型、项目目录三项齐备后自动退场回到输入区。设置 → 通用保留重新叫回入口与只读完成度。</li>
+  <li>设置窗在「外观」之后新增「人格」页：九条内置人格以卡片选择并可锁定为主助手固定口吻，自定义口吻在独立弹窗编辑，九条内置各配专属头像。人格锁定只作用于主助手，子 agent 仍按各自名字取用内置人格，不会与主助手同声。</li>
+  <li>插件面板按插件内声明的分组成列呈现，列头可带动作按钮；窄窗口下放不下的动作收进「更多」菜单，不再逐个消失。</li>
+  <li>运行轨迹样例面板新增 <code>trace.tool</code> 单条下钻读口。</li>
+</ul>
+<h2>改进</h2>
+<ul>
+  <li>自定义口吻的提示词渲染预算放宽，合法配置不再因长度被判失败而静默不生效。</li>
+</ul>
+<h2>修复</h2>
+<ul>
+  <li>修复进度播报、子代理发言、收尾句等旁白在会话收口后整段蹦出的问题，改为逐帧呈现；同一会话重订阅也不再从缓冲开头整段重放。</li>
+  <li>修复打断后恢复对话时，续跑轮缺少旁白接话、以及进程内状态残留的问题。</li>
+  <li>插件面板不再重复显示两行标题（宿主列头与插件内容区各画一遍）。</li>
+</ul>
+</body>
+</html>
