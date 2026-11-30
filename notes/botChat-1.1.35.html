@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.35</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.35</h1>
+<h2>botChat 1.1.35</h2>
+<p>本版让过程播报更连贯、表单输入框排版更整齐，并修复了切换会话后旁白停在开头几个字、上手引导「重看」点了没反应等问题。</p>
+<h3>功能新增</h3>
+<ul>
+  <li>助手开口接话会带上最近一两轮的内容：你只回一句「继续」，它也能接上刚才的话题，不再答非所问。</li>
+  <li>设置里的「上手引导」支持真正的重看：即使清单早已配齐，点「重看」也能再次弹出首次启动引导页，退出后不会反复打扰。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li>过程播报的篇幅不再按字符硬切，改为在提示词里给出目标长度，因此不会在句子中间被截断；主助手的播报也会算上你本轮的插话，并接着自己上一句的语气说。</li>
+  <li>旁白里的文件、图片、链接引用更干净：代码里的比较运算符、本机调试端口、保留测试域名之类，不会再被误当成附件挂出来。</li>
+  <li>表单里的单行输入框文字与输入框垂直居中对齐，放大界面字号也不会偏上；较长的地址、路径或密钥失焦时显示尾部省略号，聚焦后可以横向滚动查看，不再溢出到卡片边框外。</li>
+  <li>「智能辅助」设置页的输入框与只读信息行统一成一列对齐，字号放大时标签优先完整显示而不是被截断。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复切换会话或断线重连后，正在生成的旁白停在开头几个字、或退化成只有标题的空行的问题。</li>
+  <li>修复刚发起的轮次、或后台自动发起的轮次，旁白因界面还没显示这一轮而整段丢失、要切走再切回才出现的问题。</li>
+  <li>修复「提交方案」页签在还没有方案、或工作区干净时，空状态文案贴在顶部而不是居中的问题。</li>
+</ul>
+</body>
+</html>
