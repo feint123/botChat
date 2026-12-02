@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.36</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.36</h1>
+<h2>botChat 1.1.36</h2>
+<p>本版把「子助手」做成可以自己定义和管理的正式能力：内置四种类型，也能新建自己的类型，并为每个类型单独指定模型与思考深度。同时重做了设置页的行形态与导航，并集中修复了一批旁白显示与顺序问题。</p>
+<p>&gt; <strong>升级提示</strong>：本版更换了聊天流的底层实现。<strong>升级前创建的旧会话</strong>在聊天区将显示为只读提示，不再提供新的聊天流，原始消息仍可通过轨迹查看；本版之后新建的会话不受影响。</p>
+<h3>功能新增</h3>
+<ul>
+  <li>设置里新增「子助手」入口：内置 librarian / metis / momus / oracle 四种类型，也能浏览、编辑项目级与自己定义的类型，新建的类型同样可以被委派。</li>
+  <li>每个子助手类型可以单独指定模型与思考深度，委派时按类型自动取用，不必每次手写。</li>
+  <li>通用设置新增「正文渲染」实验开关：可切换消息正文的渲染方式，随时关回原路径，不需要重启。</li>
+  <li>示例浏览器插件面板新增书签与多标签页，并可一键刷新、清空浏览状态。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li>设置页的信息行改为只读卡片样式，较长的路径、地址与说明不再挤成一团；详情页内容改为逐行排列。</li>
+  <li>在设置页之间切换或返回时，若有未保存的编辑会先提示确认，避免误丢草稿。</li>
+  <li>聊天里引用的笔记与文件胶囊加了描边轮廓，文件与链接图标按类型分别着色，更容易分辨。</li>
+  <li>插件图标在同一进程内重复出现时直接显示真图，不再先闪一下默认符号。</li>
+  <li>问答的展示改为自包含的一条记录，问题与答案成对呈现，不再与工具调用混在一起。</li>
+  <li>子助手发言会显示各自的发言人名字，不再一律笼统标成「子助手」。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复旁白偶发不实时上屏、需要切走会话再切回才出现的问题。</li>
+  <li>修复同一轮里的多条旁白顺序错乱、多轮会话里旁白穿插到错误位置的问题。</li>
+  <li>修复子助手的旁白行与终态气泡有时不显示、且同一个子助手在两处显示不同名字的问题。</li>
+  <li>修复首屏遇到网络失败后重连、或服务尚未就绪时，消息与旁白丢失或重复的问题；服务没起时也不再误报「连不上」。</li>
+  <li>修复正在生成时末尾内容不再更新、旁白停在开头几个字的问题。</li>
+  <li>修复程序内工具遇到需要授权的目录时卡住不动的问题：程序内工具现在直接放行，黑名单路径仍然会被拒绝。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>无强制动作。若你依赖本版之前的老会话回看聊天内容，请在升级前自行留档；老会话的原始消息仍可在轨迹里查看。</li>
+</ul>
+</body>
+</html>

@@ -8,7 +8,14 @@
   "activationEvents": [
     "onSlot:panel:main"
   ],
-  "permissions": {},
+  "permissions": {
+    "fs.read": [
+      "~/.botchat/browser"
+    ],
+    "fs.write": [
+      "~/.botchat/browser"
+    ]
+  },
   "capabilities": {
     "server.ui": {
       "entry": "ui.py",
@@ -32,7 +39,20 @@
         "title": "浏览器",
         "icon": "globe",
         "priority": 30,
-        "render": "native"
+        "render": "native",
+        "actions": [
+          {
+            "id": "refresh",
+            "title": "刷新",
+            "icon": "arrow.clockwise",
+            "host": "refresh"
+          },
+          {
+            "id": "clear",
+            "title": "清空已存网页",
+            "icon": "trash"
+          }
+        ]
       }
     ]
   }
