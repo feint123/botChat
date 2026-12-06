@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.39</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.39</h1>
+<p>本次更新带来聊天轮末变更面板与工作状态卡片，确认/结果帧改为实时上屏；同时修复了轮级 diff 的若干问题与过期读稳定性。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>聊天轮末变更面板</strong>：每轮结束后可按需查看本轮改动的文件与 patch，支持展开与重试。</li>
+  <li><strong>工作状态卡片</strong>：副面板收起时展示当前工作状态与上下文来源。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li>确认与结果（ack/result）帧实时分片上屏，旁白与发言更及时。</li>
+  <li>记忆压缩摘要改用后台小模型，并完善降级处理的可观测性。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复轮级 diff 首轮快照超时与资源清理问题，并避免轮末变更行重复显示计数。</li>
+  <li>修复若干过期读路径的 MissingGreenlet 异常，提升长任务与投递的稳定性。</li>
+</ul>
+</body>
+</html>
