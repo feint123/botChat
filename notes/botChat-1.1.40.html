@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.40</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.40</h1>
+<p>botChat 1.1.40</p>
+<p>==============</p>
+<p>本次更新带来工作区任务隔离（会话副本）、行级批注与并排 diff、已完成待查看会话分组，并修复冷启动设置读取报错与子会话并发续跑问题。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>工作区任务隔离（实验性，默认关闭）</strong>：开启后会话在独立 worktree 副本中执行与落盘，不再污染主检出。侧栏会话行显示副本短码与生命周期徽标，「更改」面板常驻标明数据来自副本还是主检出（含落后提交数）；新增「工作副本」页签，可查看、清理、合并与回收副本，脏副本操作前需二次确认。</li>
+  <li><strong>副本准备失败降级告知</strong>：装配期副本准备失败时自动回退主检出，并在聊天流写入系统提示，避免改动静默落到主检出而不被察觉。</li>
+  <li><strong>行级批注与并排 diff</strong>：在「更改」面板、时间线与文件预览中，可对 diff 的指定行添加锚定批注并发送，并新增并排 diff 视图。</li>
+  <li><strong>已完成待查看会话</strong>：终态会话独立分组并显示未读徽标计数，便于回看刚结束的任务。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>同名子助手稳定展示名</strong>：同名但身份不同的子助手自动获得稳定后缀，聊天流中不再混淆。</li>
+  <li><strong>轮级快照与下钻</strong>：每轮 diff 快照持久化并可回溯，单文件 patch 以本轮 base→head 展示，无快照时给出明确提示。</li>
+  <li><strong>diff 渲染性能</strong>：缓存 patch 解析结果与行号列宽、预编译 hunk 头正则，长 diff 滚动与解析更流畅。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复内嵌服务冷启动窗口内打开「工作区隔离」设置即报「网络错误：无法连接服务」的问题。</li>
+  <li>修复同一子会话被并发续跑导致的状态冲突。</li>
+  <li>工作副本页签空态统一到面板预设样式，修正版式与布局漂移。</li>
+</ul>
+</body>
+</html>
