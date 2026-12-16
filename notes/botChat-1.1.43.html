@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.43</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.43</h1>
+<h2>botChat 1.1.43</h2>
+<h3>新增</h3>
+<ul>
+  <li>会话分叉：助手回复下方动作行的「⋯ 更多操作」里新增「在新会话中分叉」，以该回复所属轮为分叉点（含该轮整段历史）生成新会话，位置与 Codex 桌面版一致。新会话继承标题、工作空间与主 Agent 模型 / 思考深度 / 跟进策略并记录来源，历史消息、媒体引用与黑板产物随前缀复制，与源会话互不影响、可继续对话。仅已收束的助手正文行出现；源会话运行中需先停止再分叉。</li>
+  <li>自定义模型配置：「模型提供方」详情页新增「自定义模型」，可按提供方增删改与排序模型 ID、显示名、上下文窗口、最大输出 token、输入类型（文本 / 图片）与推理等级映射；自定义项带「自定义」徽标，优先级高于目录内置模型，同 ID 覆盖非空字段、新 ID 新建条目（按未定价记账，不伪装免费）。推理档位映射在最后一跳生效，映射值留空即关闭思考。</li>
+  <li>移动端配对与远程访问：主界面侧边栏底部新增手机图标入口，可扫码或在同一 Wi-Fi 下自动发现完成配对，并显示已连接设备数与在线状态；设置里可开关「允许手机连接此电脑」、管理已配对设备。手机端改用 Bonjour 发现与双通道主机连接，配对认证与凭据校验同步加固。</li>
+  <li>设置侧栏分组搜索：设置侧栏按「常用 / 模型与用量 / 扩展能力 / 安全与高级」四组归类，新增搜索框支持中英文关键字过滤与无结果空态。</li>
+  <li>「⌘N 按上下文新建会话」：在当前选中会话所属工作空间（否则唯一工作空间或未分类）新建会话，已登记到菜单与快捷键清单。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li>上手引导：欢迎页与卡片接入三张插画、改为可滚动布局适配宽窗口；保存设置或完成 OAuth 后立即刷新引导状态，主窗切回时补拉，引导卡片补状态标记与下一步提示。</li>
+  <li>顶栏与副面板：主副面板顶栏统一为自绘玻璃样式；副面板关闭入口统一收到顶部标签栏，各面板不再各放一枚关闭按钮。</li>
+  <li>输入条：模型角色栏补充作用域说明（主 Agent 仅本会话，池 / 小模型 / 读图全局生效）；权限控件改为下拉菜单，明确区分默认权限与完全访问并保留切换确认。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复聚焦输入条时误按一次 Esc 就掐断长任务：停止运行改为 2.5 秒内连按两次 Esc 才生效。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>想用手机远程访问，需先在设置「通用 → 移动端配对」打开「允许手机连接此电脑」，再在手机端完成配对。</li>
+</ul>
+</body>
+</html>
