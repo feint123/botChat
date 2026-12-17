@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.46</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.46</h1>
+<p>本次更新集中在「文件预览」与「Git 提交日志」两块：文件预览新增 PDF 阅读、Markdown 大纲与表格筛选，补上一组常用快捷键与页签管理；Git 提交日志现在能看全部分支、按文件过滤与搜索，并能对单个提交做建分支、cherry-pick、revert 与引用到对话。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>PDF 直接预览</strong>：打开 PDF 不再只是占位，可在页内阅读，支持上一页／下一页跳转、放大／缩小／适应窗口、按关键字搜索 PDF 内容，并可切换浅色背景、深色背景与透明网格。</li>
+  <li><strong>Markdown 文档大纲</strong>：预览 Markdown 时提供「大纲」面板，按标题层级列出章节，点一条即跳到对应位置；也可在「渲染视图」与「源码」之间切换。</li>
+  <li><strong>表格预览升级</strong>：CSV／TSV 按标准语法解析（引号内的分隔符与换行不再拆错列），新增吸顶表头、行号列、按内容自适应的列宽、按关键字筛选行，点击单元格可复制内容或查看完整值，顶部显示当前筛选行数／总行数。</li>
+  <li><strong>预览快捷键与工具栏</strong>：新增页内查找（⌘F）、跳转到指定行（⌘L）、切换自动换行（⌥Z）、Markdown 渲染／源码切换（⌥M）、JSON 格式化与还原（⌥F）；底部状态栏补充当前模式与操作提示。</li>
+  <li><strong>页签管理增强</strong>：页签右键可「固定页签／取消固定」、向左或向右移动页签；多个页签同名时显示父目录名加以区分；预览中的文件可在项目文件侧栏中一键定位；另提供「已打开页签列表」入口。</li>
+  <li><strong>Git 提交日志支持全部分支与过滤</strong>：可一键切换到「全部分支」视图（查看所有分支上的提交），支持按提交标题、SHA、作者或分支名搜索，并可对某个文件选择「仅看此文件提交历史」；提交较多时点「加载更多」继续翻页，列表显示已加载／总数。</li>
+  <li><strong>提交详情内直接看差异</strong>：提交详情列出变更文件与增删行数，点击任一文件即可在一个页签里查看该文件的差异内容；二进制文件会提示暂不支持文本差异。子提交可点击跳转到对应提交。</li>
+  <li><strong>对提交执行 Git 操作</strong>：可基于某个提交新建分支（弹窗内填分支名、可选择创建后立即切换）、把提交 cherry-pick 到当前分支、或 revert 该提交；发生冲突时会自动回滚，不会把工作区留在半截状态。</li>
+  <li><strong>提交引用到对话</strong>：可把任意提交引用到当前对话输入框，或选择「让 AI 解释此提交」直接带入分析请求；提供复制完整／短 SHA、复制提交标题、复制文件路径等快捷操作。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li>预览面板底部状态栏重新整理，右侧状态胶囊集中显示换行、渲染模式、缩放／页码与查找结果，鼠标悬停有说明。</li>
+  <li>超出 2 MB 的文本文件会明确提示「已截取前 2 MB」及原始大小；超大文件自动关闭语法高亮并给出提示。</li>
+  <li>提交列表的每一行展示作者、时间与分支引用，鼠标悬停显示完整信息；作者与时间格式统一，便于扫读。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>无。本次无需手动调整设置或配置。</li>
+</ul>
+</body>
+</html>
