@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.49</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.49</h1>
+<p>本次更新带来「外部 ACP Agent 接入」「子会话面板」「历史对话引用」，并完善了「模型网关」设置与协议兼容：可以把本机 Claude Code、Codex、Gemini CLI、OpenCode 等编码 Agent 接入为子代理，在输入框直接点名或交给 Supervisor 调度；子代理拥有独立的子会话列，可查看执行过程、继续对话与随时停止；输入框支持搜索并引用历史对话；模型网关可创建自定义调用 Key、管理对外模型与模型映射。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>外部 ACP Agent 接入</strong>：设置 → Agents（团队）新增「外部 Agent（ACP）」分区，列出本机 Claude Code、Codex、Gemini CLI、OpenCode 等预设及其就绪状态，也可点「添加外部 Agent」注册自定义 stdio Agent（agent_id、显示名、专长描述、启动命令与参数、环境变量、默认自治档位）。详情页可「立即探活」检查可用性，关闭启用开关后 Supervisor 不再委派它，删除自定义配置前会二次确认。</li>
+  <li><strong>在输入框直接点名外部 Agent</strong>：键入 <code>@</code> 的候选浮层会列出已就绪的外部 Agent。消息以单个 <code>@agent</code> 开头时直接派发到该 Agent，无需等待 Supervisor；包含多个 <code>@agent</code> 或与其它提问混合时，交给 Supervisor 统一调度。</li>
+  <li><strong>三档自治与审批条</strong>：外部 Agent 可选「只读观察」（仅放行读文件与只读命令）、「工作区自治」（默认，工作区内读写与常规开发命令自动放行，越界路径与高危命令需审批）或「完全放行」（仅保留系统路径与敏感凭据黑名单）。需要审批时时间线出现审批条，可展开查看操作详情并选择「允许本次」「本任务允许此类」「拒绝」「拒绝并附指示」；敏感目录与凭据（如 <code>.ssh</code>、<code>.aws</code>、<code>.env</code>、<code>*.pem</code>、<code>*.key</code>）在任何档位都会拒绝。</li>
+  <li><strong>会话模式与 MCP 透传</strong>：外部 Agent 的子会话头部可切换会话模式（如 plan / code），并显示宿主透传的 MCP 数量 <code>MCP ×N</code>（悬停可查看服务器清单）；仅按 Agent 声明的能力透传，透传开关关闭或凭据失效时不会转发。</li>
+  <li><strong>Worktree 隔离与验收卡</strong>：在 Git 仓库中使用「工作区自治」或「完全放行」的外部 Agent 会自动使用独立 Worktree 隔离（目录位于仓库之外），多个子代理并行修改互不干扰。完成后主会话出现验收卡，可展开查看 Diff 与变更文件、预检合并冲突，并选择「合并到主工作区」「让 Supervisor 审查并合并」（自动在主输入框填入审查指令）或「丢弃」；合并或丢弃后验收卡不可重复操作。</li>
+  <li><strong>子会话面板</strong>：从时间线点击子 Agent 可打开子会话列，多个子会话以页签并排且各自独立订阅实时输出，展示完整执行过程与挂起的审批/验收卡；输入栏与主输入栏统一，可在子会话内继续提问或追加指令，并支持粘贴与引用。运行中发送会以插话（Steer）切入当前执行，结束后发送则在同一子会话续聊，不会打扰主时间线。头部可停止当前子 Agent 或关闭面板。</li>
+  <li><strong>历史对话引用</strong>：输入条 <code>@</code> 菜单新增「Conversation」入口（也可直接键入 <code>@conversation:</code>），可搜索历史对话并插入引用链接；点击引用链接可只读预览被引用对话的全部消息。发送引用后，Supervisor 可分段读取被引用的历史对话内容来回答当前问题。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>模型网关设置完善</strong>：调用 Key 分区新增「自定义接入 Key」创建入口（为 Cline、Cherry Studio 或 curl 等外部客户端单独签发密钥），明文仅展示一次并可复制，吊销需二次确认；Agent 接入分区显示接入状态与配置漂移提示，支持一键重新同步/重新接入，解除接入会按行级备份还原配置；新增对外暴露模型分区，可从已配置凭证的 provider 中勾选模型（未勾选时自动暴露主 Agent 当前模型，支持搜索）；Claude Code 已接入后可直接打开「模型映射」调整各槽位对应模型。</li>
+  <li><strong>模型网关协议兼容</strong>：补齐 Anthropic 协议解码与 OpenAI 协议响应编码，新增 <code>GET /v1/models</code> 与 <code>POST /v1/messages/count_tokens</code> 端点；改进流式转发、错误响应与路由回退，让 Claude Code 等外部客户端调用更稳定。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复下拉选择器未单独设置标题时不显示当前选中项的问题，现在会按当前选择解析展示标题。</li>
+  <li>修复进程当前目录失效或工作区目录已被删除时，「重新扫描」Agent 类型失败的问题，现在会跳过无效项目根并照常完成扫描。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>无。要使用外部 Agent，请先确认本机已安装对应 CLI，并在「设置 → Agents（团队）」中探活就绪。</li>
+</ul>
+</body>
+</html>
