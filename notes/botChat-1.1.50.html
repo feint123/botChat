@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.50</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.50</h1>
+<p>本次更新带来「流程工作台」「定时任务可视化编辑」与统一的「最近提醒」：可以把多步任务编排成流程，交给当前助手或外部 Agent 按依赖顺序执行，并在需要确认的步骤前由你把关；定时任务支持可视化选择频率、指定执行模型并查看运行卡片；各类操作反馈统一收进右下角「最近提醒」；交互动效也支持跟随系统「减弱动态效果」。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>流程工作台</strong>：工具栏新增「流程」入口（有等待确认的步骤时显示数量），打开流程工作台；可在步骤清单、流程图与进度看板三种视图间切换。流程与会话、定时任务互斥切换。</li>
+  <li><strong>三种方式新建流程</strong>：向导提供「选现成模板」（内置「写功能并自测」「修 Bug 定位到提交」「调研写方案」「网页改版走查」）、「自己搭积木」空白草稿，以及「一句话让 AI 写草稿」。AI 只生成草稿、不会自动开跑，确认后再点「开始执行」。</li>
+  <li><strong>步骤与依赖编排</strong>：每个步骤可设置目标、由谁来做（当前助手，或外部 Claude Code / Codex / Gemini CLI / OpenCode 等）、在哪改文件（直接改当前项目 / 临时副本试改 / 只交报告不改文件），以及是否开始前等你点头；支持添加下一步或并行步骤，也可点选两个步骤连线设定先后顺序。</li>
+  <li><strong>门禁确认与产物抽屉</strong>：需要确认的步骤汇总在「等你点头」栏，可「通过」或「打回」；步骤提交的文件、图片与验收报告集中到产物抽屉，可直接预览。</li>
+  <li><strong>步骤观测与重派</strong>：点击步骤可在分屏中实时查看该步输出；可停止单个步骤或整个流程；失败或想换方式时可「用当前助手重试」「换 Harness 重派」「原 Harness 重派」「复制并再跑一次」。</li>
+  <li><strong>流程模板复用</strong>：可将现有流程「存为模板」供下次一键复用；内置模板只读，套用后可自由修改。</li>
+  <li><strong>定时任务可视化编辑</strong>：新建或编辑定时任务可用可视化面板选择频率（每天、每周（含工作日、周末快捷预设）、每月、固定间隔与单次），常用模板（每日早报、工作日巡检、单次提醒）一键套用；高级设置仍可填写 Cron 表达式与时区。</li>
+  <li><strong>定时任务概览与运行卡片</strong>：任务详情顶部新增概览卡，一眼看清频率、下次执行、工作区、执行模型与指令正文；支持立即运行、复制为新任务，运行记录以卡片呈现。</li>
+  <li><strong>定时任务执行模型覆盖</strong>：每个定时任务可单独指定执行模型，未指定时跟随全局默认。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>统一「最近提醒」</strong>：移除顶栏消息中心入口与弹出面板，操作反馈与通知统一为右下角「最近提醒」托盘，支持未读、全部已读、清空、单条删除与复制内容，按 Esc 可收起；设置页、模型网关、用量统计、Git 日志、内置浏览器与待办的反馈都接入同一通道。</li>
+  <li><strong>交互动效统一</strong>：面包屑、分支切换、输入框、时间线、流程工作台、文件列表等交互统一了悬停与状态切换动画，并遵循系统「减弱动态效果」设置。</li>
+  <li><strong>过渡裁剪优化</strong>：工作台视图切换、状态卡分区与 Worktree 展开折叠的过渡更顺滑，并裁剪溢出内容。</li>
+  <li><strong>桌面过程行更紧凑</strong>：桌面皮肤下的执行过程行（如 Codex 执行）按文件读取 / 文件编辑 / 命令执行 / 检索等类别显示摘要，展开可看文件芯片、Diff 与预览，失败与超时仍会展示错误详情。</li>
+  <li><strong>文件类型图标补充</strong>：为 TypeScript / JavaScript、Rust / Go / C / C++、Java / Kotlin、Ruby、HTML / XML、CSS / SCSS 与 SQL 等文件补充对应图标与语法色。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复时间线折叠与展开过渡时的残影与布局抖动，并在高度变化后正确刷新可见范围。</li>
+  <li>修复 QuickBar 列表因视口高度测量动画导致的抖动。</li>
+  <li>修复任务繁忙时延迟投递的唤醒丢失问题，并修复末步无工具调用时回复收口不完整的问题。</li>
+  <li>修复流程任务结束时状态未收口、取消时收尾未落库的问题，并让实时状态流在鉴权后立即释放连接。</li>
+  <li>删除会话时保留流程（仅解除与该会话的关联），不再把流程与步骤一并删除；同时修正工具目录在工具较多时的注入与检索行为。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>无。</li>
+</ul>
+</body>
+</html>
