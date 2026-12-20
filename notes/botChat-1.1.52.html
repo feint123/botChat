@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.52</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.52</h1>
+<p>本次更新带来「内置终端与后台任务」「出站掩码设置」「编排工作台」与「更改页签融合」：应用内可直接打开终端抽屉运行命令，助手也能在后台托管长时任务与定时器；发往模型供应商的内容可按密钥、隐私与自定义敏感词脱敏并在回程还原；编排工作台与更改页签的交互一并收敛。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>内置终端与后台任务</strong>：顶栏新增终端抽屉入口（⌘J 打开/收起），显示后台运行数与失败提醒，收起后后台进程继续运行。终端选区、任务日志与「报错排查」可作为上下文芯片附加到输入条，随消息一并发送给助手（可单独移除）。助手新增后台任务工具：可运行长时编译/测试、常驻服务（daemon）、向运行中任务写入 stdin、终止进程组以及创建条件定时器；任务完成、失败或条件满足时主动通知，无需轮询。</li>
+  <li><strong>出站掩码（设置 → 隐私）</strong>：可对发往模型供应商的对话内容启用掩码，密钥与凭据（API Key、PEM 私钥、JWT、URL 凭据、.env 赋值）、个人隐私（邮箱、银行卡号、身份证、大陆手机号）与自定义敏感词会在出站时替换并在回程还原。支持「同格式替换」与「标准占位符」两种替换方式、识别范围开关、自定义敏感词与白名单豁免词表管理，以及试算预览。</li>
+  <li><strong>编排工作台</strong>：编排流程支持步骤设置、流程产物查看、停止步骤、重试与更换执行 harness，并提供检查器与抽屉交互；子代理页签迁入 Deck 标签栏。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>更改页签融合</strong>：工作区四个页签收敛为「更改」「日志」两个页签；提交方案审查、行内 diff、贮藏区与底部操作条统一在更改页签内呈现，原有贮藏页签自动迁移。</li>
+  <li><strong>Markdown 输入编辑</strong>：输入器支持表格、数学公式与块级格式，重构装饰管线、列表编辑与撤销桥接；行内支持富文本、链接分类、@Agent 药丸与划词批注高亮，并新增 tonal 主题样式。</li>
+  <li><strong>产物卡片</strong>：对话流正文内支持产物分段渲染；产物卡片改为标题、静默副标与唯一主动作的极简三段式，源码入口收进版本弹出菜单，并支持视频识别与展示。</li>
+  <li><strong>diff 与文件预览</strong>：内联与并排 diff、文件预览 hunk 采用 GM3 Tonal 胶囊行样式，统一行背景、词级高亮、几何与批注外观。</li>
+  <li><strong>侧栏与工作区</strong>：新建会话入口收敛到侧栏胶囊主按钮（工具栏不再重复入口）；会话分组切换时不再高度跳变；侧栏行与聊天左右刻度轨统一为玻璃悬停卡片/浮层。分支弹窗新增 worktree 区块，统一工作区/worktree 行的状态与动作；设置页移除 worktree 隔离设置项。</li>
+  <li><strong>工作状态卡片</strong>：卡片增加内部滚动与固定底栏，调整留白并拆出上下文来源分区。</li>
+  <li><strong>计划任务</strong>：暂停状态的任务不再显示进度 wash，任务行高度与标签同步调整。</li>
+  <li><strong>聊天时间轴</strong>：主聊天与子会话时间轴尾部呼吸间距统一为 100pt，修正跨面板输入事件被误判为脱离底部的问题。</li>
+  <li><strong>提交贮藏悬浮条</strong>：调整更改页底部悬浮操作条的渐隐、铺底与摆位语义，露出列表保持可交互。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复 AG-UI 工具调用提交与流式映射中的空参数处理问题。</li>
+  <li>修复终端抽屉拖拽缩放时的 PTY 尺寸聚合，以及缓冲区缩放下的空行、双宽字符与回滚历史重排。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>无。</li>
+</ul>
+</body>
+</html>
