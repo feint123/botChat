@@ -4,14 +4,14 @@
         <title>botChat</title>
         <item>
             <title>1.1.53</title>
-            <pubDate>Sun, 20 Dec 2026 23:48:47 +0800</pubDate>
+            <pubDate>Mon, 21 Dec 2026 00:12:03 +0800</pubDate>
             <link>https://github.com/feint123/botChat</link>
-            <sparkle:version>55</sparkle:version>
+            <sparkle:version>56</sparkle:version>
             <sparkle:shortVersionString>1.1.53</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.1</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <sparkle:releaseNotesLink>https://feint123.github.io/botChat/notes/botChat-1.1.53.html</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/feint123/botChat/releases/download/updates/botChat-1.1.53.zip" length="73981964" type="application/octet-stream" sparkle:edSignature="eecXeL2NcWVaksVUR4/wMKCPBmlKMXVX/C+6x/jIK1Vxubvk54jw5AznXyxJj5EyGH4Cp3qfhDHyPdUtJ0XzCA=="/>
+            <enclosure url="https://github.com/feint123/botChat/releases/download/updates/botChat-1.1.53.zip" length="73982994" type="application/octet-stream" sparkle:edSignature="SiRX9dbU0rWQYCjZ8BecIhn9QdGMkzmwlUNXTLpD65beDqEH1qiRWHMPkRHRXTfYtrXotX3rToD0JJIQnr/pAw=="/>
         </item>
         <item>
             <title>1.1.52</title>
