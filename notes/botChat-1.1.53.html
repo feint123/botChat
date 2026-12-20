@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.53</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.53</h1>
+<p>本次更新带来「Agent 模式」「回复语言设置」「定时任务中心」「流程 Hub」，以及文件引用跳行与草稿清理等体验修复。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>Agent 模式</strong>：会话支持「编码」「设计」「规划」「审查」「通用」等内置模式，也支持从工作区发现项目级模式。输入条左下角显示当前活跃模式徽标，Agent 可在轮次内按需自动切换模式，切换后实时反映到会话与工作台。</li>
+  <li><strong>回复语言设置（设置 → 通用 → 语言）</strong>：可选择助手面向用户的默认回复语言（跟随系统、简体中文、繁體中文、English、日本語、한국어、Français、Deutsch、Español）；系统提示词保持精炼英文以节省用量。</li>
+  <li><strong>定时任务中心</strong>：侧栏顶部新增「定时任务」入口（右键可新建定时任务），进入任务中心查看任务卡片与运行记录；支持快速创建、可视化排期选择、重做后的任务编辑器与运行输出面板。</li>
+  <li><strong>流程 Hub</strong>：侧栏顶部新增「流程」入口（右键可新建流程），进入编排 Hub；提供模板栅格、运行卡片与空态引导，节点抽屉补齐调度、Harness 选择与排期设置。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>在内置浏览器中打开本地文件</strong>：<code>.html</code> / <code>.htm</code> / <code>.xhtml</code> / <code>.svg</code> 可从文件预览面板、项目文件行菜单与标签页菜单选择「在内置浏览器中打开」。</li>
+  <li><strong>文件引用跳行与区间高亮</strong>：代码引用 <code>#L</code> 链接现在会跳到对应行并高亮行区间，3 秒后柔和收起。</li>
+  <li><strong>附加上下文引用芯片</strong>：浏览器、终端、文档批注等上下文以引用芯片显示在消息内，并可跨轮延续。</li>
+  <li><strong>欢迎与 API Key 引导</strong>：重做欢迎流程与 API Key 配置引导，包含服务商选择、表单区与已连接摘要卡片。</li>
+  <li><strong>工作台界面</strong>：侧栏新建会话收敛为顶部胶囊主按钮，定时任务与流程为两枚平铺入口；收起侧栏时顶栏让位按列位置连续求解；按钮与可点击控件统一为新 UI Kit 外观（tinted 按钮改 GM3 Tonal 浅底，可点击控件与内嵌链接统一手型光标）。</li>
+  <li><strong>子代理进度</strong>：桌面子代理行显示实时状态徽标与详情卡片。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复已发送的输入草稿在之后切换会话时重复出现的问题。</li>
+  <li>修复工具调用边界处滞留在正文缓冲区末尾的文本被排到工具调用之后的问题。</li>
+  <li>修复后台任务唤醒通知不可见，以及唤醒投递失败后丢失的问题。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>无。</li>
+</ul>
+</body>
+</html>
