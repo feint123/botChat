@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.54</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.54</h1>
+<h2>botChat 1.1.54</h2>
+<p>本次更新带来「编排平台 v3」「macOS 内核沙盒与权限体验」「更改面板与分支操作重塑」，以及模型角色选择、时间线与界面控件等改进。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>编排平台 v3</strong>：工作台支持三态调度、多选决策门（Gate）与带意见打回重做；节点具备超时、退避重试、重启恢复与有界打回循环，Webhook 幂等触发、多 Worktree 合并闸门与按行 Diff 回传，并支持跨 Harness 中途无损接力。DAG 支持删边与缩放，运行中可换助手交接。</li>
+  <li><strong>决策门移动审批</strong>：移动端接入流程进度与决策门审批，支持离桌一键放行、选择方案或带修改意见打回重做。</li>
+  <li><strong>macOS 内核沙盒</strong>：新增 Seatbelt 内核沙盒并接入全量命令执行口，命令执行获得内核级隔离。</li>
+  <li><strong>权限体验</strong>：提供傻瓜式权限档位与行内确认条，已记住权限支持一键撤销；命令前缀可记忆，出沙盒提权改为非阻塞闭环。</li>
+  <li><strong>新 ACP 服务商预设</strong>：接入 Qoder、Qoder CN 与 WorkBuddy。</li>
+  <li><strong>轮内模式切换</strong>：Agent 可在对话轮次内按需切换模式，工具注册表与目录作用域同步传播。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>更改面板</strong>：移除底部悬浮 Dock，改为顶栏内联暂存输入条与同屏原地 AI 分组提交，补充批量提交反馈。</li>
+  <li><strong>分支切换器</strong>：改用高对比微卡并按宽度收缩，远程分支支持直接创建本地跟踪分支，统一展示远程／本地与 worktree 状态。</li>
+  <li><strong>模型角色与工作区选择</strong>：重塑 composer 模型列表与切换、模型角色栏、空上下文工作区选择、预发送连接卡片及空状态与会话列表。</li>
+  <li><strong>Git 日志</strong>：提交详情操作更紧凑，日志页新增当前分支／全部分支范围切换。</li>
+  <li><strong>时间线与 artifact</strong>：完善虚拟列表与 tail 驱动，artifact 卡片与运行错误／警告呈现更清晰。</li>
+  <li><strong>界面控件</strong>：统一副面板壳层、表单标签字阶、胶囊按钮／分段控件／页签角标样式，固定主时间线水平内边距。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复 AGUI 分段提交缺失 greenlet 时异常中断。</li>
+  <li>修复 Guardian 导包失效，并补齐后台任务路径预检。</li>
+  <li>编排服务重启后自动恢复待重试任务。</li>
+</ul>
+</body>
+</html>
