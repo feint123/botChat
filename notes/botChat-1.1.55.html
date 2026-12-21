@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.55</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.55</h1>
+<h2>botChat 1.1.55</h2>
+<p>本次更新带来「统一扩展中心」「自动路由与思考深度」「记忆变更撤销」，以及 Composer 卡片、通用附件与工作树审查等体验改进。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>统一扩展中心</strong>：设置中新增扩展中心，聚合 MCP、技能、Agents 与插件，支持分类筛选与卡片管理，并保留旧设置入口。</li>
+  <li><strong>自动路由与思考深度</strong>：输入器新增 Auto 路由入口与思考深度二级菜单，支持模型与思考档位联动选择，由服务端自动路由器接入主流程。</li>
+  <li><strong>记忆变更撤销</strong>：新增跨会话近期记忆变更记录与一键撤销；新工作区进入后会自动熟悉项目并生成项目概览。</li>
+  <li><strong>能力发现栏</strong>：对话输入区新增能力发现栏，可浏览并直接发送启用可用能力。</li>
+  <li><strong>工作树审查与另存分支</strong>：会话底部新增 worktree 改动验收条，可审查改动并另存为分支，或与本地分支合并。</li>
+  <li><strong>通用附件与空态引导</strong>：新增图片、文档、代码与文件夹的统一附件入口，非图片内容转为行内引用；空态新增四张场景引导卡片。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>Composer Docked Tray 卡片</strong>：审批、问答、能力发现与待处理项统一为紧凑内边距的嵌套卡片层级，输入核在托盘内改为 16pt 圆角与配套底色。</li>
+  <li><strong>审批与授权交互</strong>：统一审批卡片、纯文本复制与文件授权交互，并接入问答与中断区域。</li>
+  <li><strong>MCP 体验</strong>：内置目录支持品牌图标，可粘贴 mcpServers JSON 或单个 server 配置预填，并保存 stdio 环境变量。</li>
+  <li><strong>Composer 视差</strong>：调高 Composer 时，时间线内容随进度做轻量位移、缩放、透明度与底缘暗角变化，并遵循「减弱动态效果」设置。</li>
+  <li><strong>侧栏与分栏</strong>：重构侧栏会话与用户栏入口，完善 SplitDeck 切换时的自动聚焦。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复工作树孤儿分支处理与保存分支流程的边界问题。</li>
+</ul>
+</body>
+</html>
