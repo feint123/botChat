@@ -49,7 +49,7 @@ const cards = [
       { tag: 'path', d: 'M5 5l7 7-7 7M12 19h7' }
     ],
     title: '工具与插件',
-    desc: '工具按本地 / MCP / 插件三轨注册，core 之外按需 tool_search 检索、tool_invoke 调用；插件可声明工具、hook、命令与主题，能产出时间线行、读写目标台账，界面只保留原生面板一种形态。'
+    desc: '工具按本地 / MCP / 插件托管连接三轨注册，core 之外按需 tool_search 检索、tool_invoke 调用；插件以 Agent Bundle 接入技能、MCP、子助手、规则与钩子，交互界面走 MCP Apps，可在扩展中心从精选商店、Git 仓库或本地安装。'
   },
   {
     shapes: [
