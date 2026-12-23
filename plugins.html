@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>botChat · 插件开发文档</title>
-<meta name="description" content="botChat 插件开发文档：清单 v2、register(ctx) 工具注册、IR 面板树、原生面板与调试排障。从零做出一个能跑起来的插件。">
+<meta name="description" content="botChat 插件开发文档：Agent Bundle v3 目录约定、plugin.json、技能 / MCP 连接 / 子助手 / 规则 / 钩子六类能力、MCP Apps（SEP-1865）交互界面与排障。从零做出一个能跑起来的插件。">
   <script type="module" crossorigin>(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))n(i);new MutationObserver(i=>{for(const r of i)if(r.type==="childList")for(const o of r.addedNodes)o.tagName==="LINK"&&o.rel==="modulepreload"&&n(o)}).observe(document,{childList:!0,subtree:!0});function s(i){const r={};return i.integrity&&(r.integrity=i.integrity),i.referrerPolicy&&(r.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?r.credentials="include":i.crossOrigin==="anonymous"?r.credentials="omit":r.credentials="same-origin",r}function n(i){if(i.ep)return;i.ep=!0;const r=s(i);fetch(i.href,r)}})();/**
 * @vue/shared v3.5.45
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
