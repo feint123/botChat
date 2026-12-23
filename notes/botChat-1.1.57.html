@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.57</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.57</h1>
+<h2>botChat 1.1.57</h2>
+<p>本次更新带来 <strong>MCP Apps 内联卡片</strong>、<strong>外部触发（Webhook）</strong> 与全新的 <strong>智能决策与安全</strong> 设置页，并重构模型提供方设置与长对话上下文治理。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>MCP Apps 内联卡片</strong>：MCP App 交互界面除在副面板打开外，也可直接在对话流中以内联卡片呈现，自动适配卡片尺寸与应用主题，并实时同步工具调用与结果；插件清单、图标加载与 OAuth 登录回调同步增强。</li>
+  <li><strong>外部触发（Webhook）</strong>：编排中心新增「外部触发」页签与三步配置向导，支持 GitHub 与 Linear 事件触发自动化，提供模板入口、专属 Webhook 地址、密钥轮换与触发测试。</li>
+  <li><strong>智能决策与安全</strong>：设置页全新改版，整合「安全自动放行（Auto Guardian）」与「智能思考与任务路由（Smart Routing）」——低风险操作由模型评审后自动放行，高危或超时一律转人工确认；任务完成后可在输入条上方获得下一步快捷建议。</li>
+  <li><strong>会话级权限模式</strong>：权限模式收敛到会话级，可在输入条权限胶囊中快捷切换「手动确认 / 智能托管 / 完全自动」，并与思考深度胶囊并列展示；系统安全黑名单在所有档位下恒硬拦截。</li>
+  <li><strong><code>@plugin</code> 点名与技能渐进式加载</strong>：对话中可直接通过 <code>@plugin</code> 点名插件；技能目录按条数与字符预算渐进式加载，并支持按需检索技能后加载。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>模型提供方设置页重构</strong>：新增「30 秒连上你的第一个 AI」快速上手引导，支持已有账号一键 OAuth 登录、粘贴 API Key 自动识别服务商与本机 Ollama 免密钥接入；补充凭据过期提醒与快速添加弹窗。</li>
+  <li><strong>插件详情与 MCP 设置页</strong>：改为卡片式布局，插件身份卡、账号连接与能力列表更清晰，可就地完成 OAuth 与密钥校验。</li>
+  <li><strong>长对话上下文治理</strong>：自动压缩历史上下文并对旧的超大工具输出做微压缩，压缩后恢复最近文件引用与任务线索；支持按子目录注入规则与会话记忆，减少长对话的上下文占用与重复读取。</li>
+  <li><strong>界面稳定性</strong>：切回已加载会话时静默对账，避免空态页反复闪烁；收敛主列与顶栏过渡动画，修复副面板切换时的布局跳动；折叠区展开与收起的裁切过渡更平滑。</li>
+  <li><strong>输入框外观</strong>：默认切换为更轻量的 tonalPill 胶囊外观。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>移除过程详情失败态的背景高亮。</li>
+  <li>副列最大化改为全窗口独占，并修正焦点落点与命中区域。</li>
+</ul>
+</body>
+</html>
