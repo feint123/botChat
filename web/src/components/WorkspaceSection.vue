@@ -1,16 +1,16 @@
 <script setup>
-// WorkspaceSection: section#workspace 三栏复刻（L244-L289），数据驱动。
-// class 契约（样式来自 workspace.css，只读）：
-// .ws-win / .ws-bar / .ws-dots / .ws-title / .ws-state
-// .ws-cols / .ws-sess / .ws-tools / .ws-new / .ws-layout
-// .ws-gcap / .ws-more / .ws-me / .ws-face / .ws-gear
-// .ws-flow / .ws-tl-hd / .ws-tl-t / .ws-tl-s / .ws-go
-// .ws-tl / .ws-meta / .ws-dot / .ws-who2 / .ws-time
-// .ws-body / .ws-bl / .ws-status / .ws-tool / .ws-path
-// .ws-delta / .ws-runline / .ws-cmp / .ws-box / .ws-ph
-// .ws-crow / .ws-plus / .ws-pill / .ws-stop / .ws-insp
-// .ws-ibar / .ws-chip / .ws-ctx / .ws-task / .ws-tc
-// .ws-note （以上 ws- 类名全部沿用原文，一个不改名）
+// WorkspaceSection：section#workspace 界面示意（数据驱动）。
+// 事实来源：clientSide/botChat/botChat/Features/Chat（聊天模式对话流、活动胶囊、
+// AskUserQuestionDock）、Features/Conversations（侧栏智能分组「待你确认 / 正在运行」）、
+// ChatComposerView+ComposerBar（底行控件：权限胶囊、上下文环、模型/思考深度）、
+// Features/Changes + WorkspaceColumnModel（副面板「变更」）。
+// class 契约（样式来自 workspace.css）：
+// .ws-win / .ws-bar / .ws-dots / .ws-title / .ws-state / .ws-cols
+// .ws-sess / .ws-tools / .ws-new / .ws-layout / .ws-gcap / .ws-more / .ws-me / .ws-face / .ws-gear
+// .ws-flow / .ws-tl-hd / .ws-tl-t / .ws-tl-s / .ws-tl / .ws-meta / .ws-dot / .ws-who2 / .ws-role / .ws-time
+// .ws-body / .ws-sub / .ws-substat / .ws-act / .ws-msg-user / .ws-ask
+// .ws-cmp / .ws-box / .ws-ph / .ws-crow / .ws-plus / .ws-pill / .ws-gap / .ws-stop
+// .ws-insp / .ws-ibar / .ws-chip / .ws-ctx / .ws-task / .ws-tc / .ws-status / .ws-actions / .ws-note
 
 const layoutRects = [
   { x: '4', y: '4', w: '7', h: '16', rx: '1.5' },
@@ -20,53 +20,76 @@ const faceRects = [{ x: '4', y: '8', w: '16', h: '11', rx: '3' }]
 const facePaths = ['M12 4v4M9 13h.01M15 13h.01']
 const gearCircle = { cx: '12', cy: '12', r: '3' }
 const gearPaths = ['M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2z']
-const stopRects = [{ x: '7', y: '7', w: '10', h: '10', rx: '1.5' }]
+const filePaths = ['M6 3h8l4 4v14H6z', 'M14 3v4h4']
 
 const groups = [
   {
-    name: 'botChatRelease',
-    count: 3,
+    name: '待你确认',
+    count: 1,
     items: [
-      { title: '重构主页动效与编排演示', meta: '1m 37s', active: true, pill: true },
-      { title: '整理设计 token 与色板', meta: '22:30' },
-      { title: '修构建脚本与发布流程', meta: '刚刚' }
+      { title: '重写官网主页', meta: '待确认', waiting: true, active: true }
+    ]
+  },
+  {
+    name: '正在运行',
+    count: 1,
+    items: [
+      { title: '跑 1.1.57 全量门禁', meta: '1m 37s' }
+    ]
+  },
+  {
+    name: 'botChatRelease',
+    count: 2,
+    items: [
+      { title: '对齐 1.1.57 更新日志', meta: '22:30' },
+      { title: '修发布脚本', meta: '刚刚' }
     ]
   },
   {
     name: '未分类',
     count: 15,
     items: [
-      { title: '写发布说明初稿', meta: '2天前' },
-      { title: '对齐群聊时间线文案', meta: '2天前' }
+      { title: '写发布说明初稿', meta: '2天前' }
     ]
   },
   { name: '已归档', items: [] }
 ]
 
-const entries = [
+const subs = [
   {
     dot: 'done',
-    who: 'botChatRelease',
-    time: '00:45',
-    body: '已按三栏结构重做工作区复刻：左侧分组会话、中间时间线、右侧 Inspector。',
-    status: '完成 · 3 个步骤 · 4s',
-    tools: [
-      { d: 'M4 4h16v12H4zM4 20h16', text: 'write ~/botChat/index.html', delta: '+78 -12' },
-      { d: 'M12 4v6m0 0 3-3m-3 3-3-3M5 20h14', text: 'delegate GOAL 重做工作区界面区块…' }
-    ]
+    who: '@资料核对',
+    time: '00:15',
+    body: '核对完 1.1.57 的全部变更，补齐 4 条可写事实。',
+    status: '完成 · 3 个步骤 · 8s'
   },
   {
-    dot: 'run',
-    who: 'botChatRelease',
-    time: '00:58',
-    running: true,
-    body: '正在校验 1280 与 390 宽截图，确认无横向溢出。',
-    status: '完成 · 2 个步骤 · 3s',
-    tools: []
+    dot: 'done',
+    who: '@文案',
+    time: '00:15',
+    body: '已重写 Hero 与 12 张能力卡，字数比旧稿少三成。',
+    status: '完成 · 2 个步骤 · 34s'
+  },
+  {
+    dot: 'done',
+    who: '@构建验收',
+    time: '00:15',
+    body: '构建通过：无外链、渲染节点正常、390 / 1280 无横向溢出。',
+    status: '完成 · 4 个步骤 · 22s'
   }
 ]
 
-const pills = ['5%', '最高 ▾', 'DeepSeek V4.1 ▾']
+const askOptions = [
+  { label: '单独开一区', rec: true, selected: false },
+  { label: '并进能力卡', rec: false, selected: false }
+]
+
+const changes = [
+  { path: 'WorkspaceSection.vue', delta: '+88 -41' },
+  { path: 'CapsSection.vue', delta: '+62 -18' },
+  { path: 'OrchestrationSection.vue', delta: '新建' },
+  { path: 'index.html', delta: '+120 -96' }
+]
 
 const ibarFirst = [
   { rects: [], paths: ['M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z'] },
@@ -77,42 +100,15 @@ const ibarFirst = [
   }
 ]
 const xpPaths = ['M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5']
-
-const inspector = {
-  chip: '工作区界面复刻',
-  ctx: '上下文：你上一轮产出的「botChat/index.html」…',
-  more: '显示完整消息',
-  tasks: [
-    {
-      dot: 'done',
-      title: '工作区界面复刻',
-      time: '00:58',
-      body: '按真实三栏结构重做复刻区块。',
-      status: '完成 · 2 个步骤 · 3s',
-      toolCalls: [
-        {
-          paths: ['M6 3h8l4 4v14H6z', 'M14 3v4h4'],
-          path: 'read_file ~/botChat/index.html',
-          desc: '已定位 Hero 结束与 CAPABILITIES 开始的锚点。'
-        },
-        {
-          paths: ['M6 3h8l4 4v14H6z', 'M14 3v4h4'],
-          path: 'edit ~/botChat/index.html',
-          desc: '替换时间线与 Inspector，保持外壳与锚点不动。'
-        }
-      ]
-    }
-  ]
-}
 </script>
 
 <template>
 <section class="block" id="workspace">
   <div class="wrap">
     <p class="kicker">WORKSPACE</p>
-    <h2>一个窗口，三列分工。</h2>
-    <p class="lead rv">左边是会话列表，中间主 Agent 与子 Agent 在同一条消息流里推进，右边 Inspector 只看任务、上下文与用量。</p>
-    <div class="ws-win rv" role="img" aria-label="botChat 工作区示意：左侧分组会话列表，中间工具执行时间线与输入框，右侧 Inspector 工具调用详情">
+    <h2>一个窗口，对话流 + 副面板。</h2>
+    <p class="lead rv">主列始终是对话流：主 Agent 与子 Agent 都在同一条流里发言，活动胶囊实时显示它在做什么。文件预览、变更、子会话、待办与插件面板按需开成副列。</p>
+    <div class="ws-win rv" role="img" aria-label="botChat 工作区示意：左侧会话分组，中间对话流与输入条，右侧变更副面板">
       <div class="ws-bar">
         <span class="ws-dots" aria-hidden="true"><span v-for="n in 3" :key="n"></span></span>
         <span class="ws-title">botChat · botChatRelease</span>
@@ -131,11 +127,12 @@ const inspector = {
             <ul v-if="g.items.length">
               <template v-for="it in g.items" :key="it.title">
                 <li v-if="it.active" class="on"><span class="t">{{ it.title }}</span><span class="m">{{ it.meta }}</span></li>
+                <li v-else-if="it.waiting" class="wait"><span class="t">{{ it.title }}</span><span class="m">{{ it.meta }}</span></li>
                 <li v-else><span class="t">{{ it.title }}</span><span class="m">{{ it.meta }}</span></li>
               </template>
             </ul>
+            <p v-if="g.name === '未分类'" class="ws-more">显示更多会话 还有 14 条</p>
           </template>
-          <p class="ws-more">显示更多会话 还有 2 条</p>
           <div class="ws-me">
             <span class="ws-face" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect v-for="(r, i) in faceRects" :key="i" :x="r.x" :y="r.y" :width="r.w" :height="r.h" :rx="r.rx" /><path v-for="(d, i) in facePaths" :key="'p' + i" :d="d" /></svg>
@@ -146,41 +143,59 @@ const inspector = {
         </div>
         <div class="ws-flow">
           <div class="ws-tl-hd">
-            <p class="ws-tl-t">botChat index.html</p>
-            <p class="ws-tl-s">群聊协作</p>
-            <span class="ws-go">继续</span>
+            <p class="ws-tl-t">重写官网主页</p>
+            <p class="ws-tl-s">群聊式协作 · 待你确认后继续</p>
           </div>
           <div class="ws-tl">
-            <template v-for="(e, ei) in entries" :key="ei">
-              <div class="ws-meta">
-                <span :class="['ws-dot', e.dot]" aria-hidden="true"></span>
-                <span class="ws-who2">{{ e.who }}</span>
-                <span class="ws-time">{{ e.time }}</span>
-              </div>
-              <p v-if="!e.running" class="ws-body ws-bl">{{ e.body }}<span class="x">&gt;</span></p>
-              <div v-else class="ws-runline">
-                <span class="rl">运行中</span>
-                <p class="ws-body ws-bl">{{ e.body }}<span class="x">&gt;</span></p>
-              </div>
-              <div class="ws-status">
-                <span class="ws-dot done" aria-hidden="true"></span>{{ e.status }}
-              </div>
-              <div v-for="(t, ti) in e.tools" :key="ti" class="ws-tool">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path v-for="d in (Array.isArray(t.d) ? t.d : [t.d])" :key="d" :d="d" /></svg>
-                <span class="ws-path">{{ t.text }}</span>
-                <span v-if="t.delta" class="ws-delta">{{ t.delta }}</span>
+            <div class="ws-msg-user"><p>主页内容跟 1.1.57 对不上了：把插件、权限、编排这些新能力写进去，别写没做的。</p></div>
+
+            <div class="ws-meta">
+              <span class="ws-dot done" aria-hidden="true"></span>
+              <span class="ws-who2">botChat</span>
+              <span class="ws-role">主 Agent</span>
+              <span class="ws-time">00:12</span>
+            </div>
+            <p class="ws-body">拆成三块并行做：核对能力清单、重写文案、跑构建验收。</p>
+
+            <template v-for="s in subs" :key="s.who">
+              <div class="ws-sub">
+                <div class="ws-meta">
+                  <span :class="['ws-dot', s.dot]" aria-hidden="true"></span>
+                  <span class="ws-who2">{{ s.who }}</span>
+                  <span class="ws-role">子 Agent</span>
+                  <span class="ws-time">{{ s.time }}</span>
+                </div>
+                <p class="ws-body">{{ s.body }}</p>
+                <span v-if="s.activity" class="ws-act"><i aria-hidden="true"></i>{{ s.activity }}</span>
+                <p v-else class="ws-substat"><span class="ws-dot done" aria-hidden="true"></span>{{ s.status }}</p>
               </div>
             </template>
+
+            <div class="ws-ask">
+              <div class="ws-ask-h"><span class="q" aria-hidden="true">?</span><span>需要你拍板</span><span class="ws-ask-tag">必填</span></div>
+              <p class="ws-ask-q">「编排与自动化」要在主页单独开一区，还是并进能力卡？</p>
+              <ul class="ws-ask-opts">
+                <li v-for="o in askOptions" :key="o.label" :class="{ on: o.selected }">
+                  <span class="rd" aria-hidden="true"></span>{{ o.label }}<span v-if="o.rec" class="rec">推荐</span>
+                </li>
+              </ul>
+              <p class="ws-ask-ft">⌘↩ 提交 · Esc 取消</p>
+            </div>
+
+            <div class="ws-status wait">
+              <span class="ws-dot run" aria-hidden="true"></span>等待你确认 · 已暂停
+            </div>
           </div>
           <div class="ws-cmp">
             <div class="ws-box">
-              <span class="ws-ph">发送消息…</span>
+              <span class="ws-ph">上面还有 1 个待你确认的提示，先处理完就能发送</span>
               <div class="ws-crow">
                 <span class="ws-plus">+</span>
-                <span v-for="p in pills" :key="p" class="ws-pill">{{ p }}</span>
-                <span class="ws-stop">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect v-for="(r, i) in stopRects" :key="i" :x="r.x" :y="r.y" :width="r.w" :height="r.h" :rx="r.rx" /></svg>
-                </span>
+                <span class="ws-pill perm">智能托管</span>
+                <span class="ws-gap"></span>
+                <span class="ws-pill ctx">24%</span>
+                <span class="ws-pill">Auto ▾</span>
+                <span class="ws-send">↑</span>
               </div>
             </div>
           </div>
@@ -193,31 +208,29 @@ const inspector = {
             </span>
           </div>
           <div class="ws-chip">
-            <span class="tx">{{ inspector.chip }}</span>
+            <span class="tx">变更 · 本轮</span>
             <span class="bd"></span>
             <span class="cx">×</span>
           </div>
-          <div class="ws-ctx">{{ inspector.ctx }}<span class="more">{{ inspector.more }}</span></div>
-          <template v-for="t in inspector.tasks" :key="t.title">
-            <div class="ws-task">
-              <span :class="['ws-dot', t.dot]" aria-hidden="true"></span>
-              <span class="tt">{{ t.title }}</span>
-              <span class="ws-time">{{ t.time }}</span>
+          <div class="ws-ctx">上下文：1.1.57 更新日志与源码<span class="more">显示完整消息</span></div>
+          <div class="ws-task">
+            <span class="ws-dot done" aria-hidden="true"></span>
+            <span class="tt">重写官网主页</span>
+            <span class="ws-time">00:15</span>
+          </div>
+          <p class="ws-body">本轮已落盘 4 个文件，点开看的就是这同一份 diff。</p>
+          <div v-for="f in changes" :key="f.path" class="ws-tc">
+            <div class="r1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path v-for="d in filePaths" :key="d" :d="d" /></svg>
+              <span class="ws-path">{{ f.path }}</span>
+              <span class="ws-delta">{{ f.delta }}</span>
             </div>
-            <p class="ws-body">{{ t.body }}</p>
-            <template v-for="(c, ci) in t.toolCalls" :key="c.path">
-              <div class="ws-tc">
-                <div class="r1">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path v-for="d in c.paths" :key="d + ci" :d="d" /></svg>
-                  <span class="ws-path">{{ c.path }}</span>
-                </div>
-                <p class="tx">{{ c.desc }}</p>
-              </div>
-              <div v-if="ci === 0 && t.status" class="ws-status">
-                <span class="ws-dot done" aria-hidden="true"></span>{{ t.status }}
-              </div>
-            </template>
-          </template>
+          </div>
+          <p class="ws-sum">4 个文件 · +270 −155 · 保留 7 天</p>
+          <div class="ws-status wait">
+            <span class="ws-dot run" aria-hidden="true"></span>待你确认后继续
+          </div>
+          <div class="ws-actions"><span>查看完整 diff</span></div>
         </div>
       </div>
     </div>

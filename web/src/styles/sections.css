@@ -2,7 +2,7 @@
 section.block{padding:44px 0 8px}
 .kicker{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em;margin:0 0 8px}
 h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
-.lead{color:var(--ink-2);margin:0 0 22px;max-width:46em}
+.lead{color:var(--ink-2);margin:0 0 22px;max-width:46em;text-wrap:pretty}
 /* 6 能力网格 */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 16px;transition:border-color .18s ease}
@@ -10,7 +10,7 @@ h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 8px;font-weig
 .card svg{width:24px;height:24px;color:var(--ink-2);transition:transform .18s ease}
 .card:hover svg{transform:translateX(3px);color:var(--ink)}
 .card h3{font-size:15px;margin:10px 0 6px}
-.card p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.7}
+.card p{font-size:13.5px;color:var(--ink-2);margin:0;line-height:1.7;text-wrap:pretty}
 .card .tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--amber);background:var(--amber-soft);border:1px solid #efe0bd;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px;font-weight:400}
 /* 7 工作流 */
 .flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);overflow:hidden}
@@ -18,7 +18,7 @@ h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 8px;font-weig
 .step+.step{border-left:1px solid var(--line-soft)}
 .step .n{font-family:var(--mono);font-size:12px;color:var(--amber)}
 .step h3{margin:6px 0 6px;font-size:17px}
-.step p{margin:0;color:var(--ink-2);font-size:14px}
+.step p{margin:0;color:var(--ink-2);font-size:14px;text-wrap:pretty}
 .step .ln{position:absolute;top:34px;right:-13px;width:26px;height:2px;background:var(--line)}
 .step:last-child .ln{display:none}
 /* 8 安装 */
@@ -91,7 +91,7 @@ color:var(--ink-2);border:1px solid var(--line-soft);border-radius:6px;padding:3
 .cl-arc-list a span{color:var(--ink-3);font-size:11px}
 
 /* 插件开发导流区 */
-.pl-more{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px;align-items:start}
+.pl-more{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px;align-items:stretch}
 .pl-samples{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:16px 18px}
 .pl-samples-t{margin:0 0 10px;font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.06em}
 .pl-samples ul{margin:0;padding:0;list-style:none}
@@ -99,6 +99,31 @@ color:var(--ink-2);border:1px solid var(--line-soft);border-radius:6px;padding:3
 .pl-samples li+li{border-top:1px solid var(--line-soft)}
 .pl-samples code{font-family:var(--mono);font-size:12.5px;color:var(--ink);flex:none}
 .pl-samples li span{margin-left:auto;text-align:right;font-size:12.5px;color:var(--ink-3)}
-.pl-cta{border:1px solid var(--line);border-radius:16px;background:var(--card-warm);padding:16px 18px;align-self:start}
+.pl-cta{border:1px solid var(--line);border-radius:16px;background:var(--card-warm);padding:16px 18px;align-self:stretch;display:flex;flex-direction:column}
 .pl-cta p{margin:0 0 14px;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
-.pl-cta .btn{width:100%;justify-content:center}
+.pl-cta code{font-family:var(--mono);font-size:12.5px;color:var(--ink);background:var(--paper-deep);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.pl-cta .btn{width:100%;justify-content:center;margin-top:auto}
+
+/* 能力区三列（12 张卡 = 4 行） */
+.caps-grid{grid-template-columns:repeat(3,1fr)}
+.caps-foot{margin:14px 2px 0;font-size:12.5px;color:var(--ink-3)}
+
+/* 编排与自动化 */
+.orch{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);overflow:hidden;
+box-shadow:0 1px 2px rgba(26,29,33,.04),0 12px 32px -16px rgba(26,29,33,.10)}
+.orch-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line-soft);font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.orch-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.orch-badge{flex:none;font-family:var(--sans);font-size:11px;font-weight:700;color:var(--amber);background:var(--amber-soft);border:1px solid #EFE0BD;border-radius:999px;padding:1px 9px}
+.orch-flow{list-style:none;margin:0;padding:16px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;background:
+radial-gradient(420px 180px at 82% 0%,rgba(201,151,43,.09),transparent 70%),var(--card-warm)}
+.orch-node{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:11px 12px;min-width:0}
+.orch-node:not(:last-child)::after{content:'→';position:absolute;right:-17px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:13px;color:var(--ink-3)}
+.orch-node .nd-k{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--line-soft);border-radius:999px;padding:1px 7px;background:var(--paper-deep)}
+.orch-node .nd-t{margin:8px 0 3px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.45}
+.orch-node .nd-s{margin:0;font-size:11.5px;line-height:1.55;color:var(--ink-2)}
+.orch-node.wait{border-color:#E0CFA6;background:#FFFBF0}
+.orch-node.wait .nd-k{color:var(--amber);border-color:#EFE0BD;background:var(--amber-soft)}
+.orch-points{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 22px;margin-top:16px}
+.orch-pt{border-top:1px solid var(--line-soft);padding-top:10px}
+.orch-pt .op-t{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.01em}
+.orch-pt p:last-child{margin:0;font-size:13px;line-height:1.75;color:var(--ink-2)}
