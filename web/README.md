@@ -6,8 +6,8 @@ GitHub Pages 站点源码。仓库根目录的 `index.html` 与 `plugins.html` �
 
 | 页面 | 仓库根产物 | 说明 |
 |---|---|---|
-| 主页 | `index.html` | 首屏 / 三栏界面 / 能力 / 工作流 / 插件开发导流 / 更新日志 / 安装 |
-| 插件开发文档 | `plugins.html` | 清单 v2、`register(ctx)`、IR 面板树、原生面板、hook、权限、排障 |
+| 主页 | `index.html` | 首屏 / 三栏界面 / 能力 / 编排与自动化 / 工作流 / 插件开发导流 / 更新日志 / 安装 |
+| 插件开发文档 | `plugins.html` | Agent Bundle v3、`plugin.json`、六类能力目录、`mcp.json`、MCP Apps、钩子与排障 |
 
 ## 命令
 
@@ -63,8 +63,9 @@ web/
     components/
       SiteTopline.vue   SiteNav.vue       SiteFooter.vue
       HeroSection.vue   OrchestrationCanvas.vue
-      WorkspaceSection.vue                （三栏界面复刻，数据驱动）
-      CapsSection.vue   FlowSection.vue
+      WorkspaceSection.vue                （三栏界面示意：对话流 + 变更副面板，数据驱动）
+      CapsSection.vue   OrchestrationSection.vue
+      FlowSection.vue
       PluginsSection.vue                   （插件开发导流区）
       ChangelogSection.vue                 （版本动态，数据来自 notes/）
       InstallSection.vue
@@ -105,11 +106,11 @@ web/
 - class 名沿用原命名，不要改成 BEM 新命名，否则 CSS 与模板会脱节。
 - 重复结构改数据数组（`CapsSection` 的 `cards`、`FlowSection` 的 `steps`、`WorkspaceSection` 的 `groups` / `entries` / `inspector`、`PluginsSection` 的 `points` / `samples`），不要复制粘贴 DOM。
 - 图标统一用 `shapes` / `paths` 数据数组 + `v-for`，**不要用 `v-html`**。
-- 页面文案必须能追溯到 `notes/botChat-<版本>.html` 或 `skills/botchat-plugin-authoring/references/*.md`；**不要写这两处都没有的事实**。
+- 页面文案必须能追溯到 `notes/botChat-<版本>.html`、产品仓库（`/Users/feint/Temp/botChat`）的 `README.md` / `CONTEXT.md` / `docs/` 或源码（`serverSide/app`、`clientSide`）；**不要写这些来源都没有的事实**，数字与文案请现场 grep 核对。
 
-## 已知上游问题（待产品确认）
+## 文案事实基线（2026-12-23，v1.1.57）
 
-`CapsSection.vue` 第 8 张能力卡保留了原文的重复标题：`<h3>设计系统库</h3><h3>设计系统库<span class="tag">76 套</span></h3>`。迁移时按 1:1 保真保留，代码里有注释标记。要修的话删掉第一个 `h3` 并去掉 `dupTitle` 标记即可。
+主页内容在 1.1.57 之后按产品源码重写过一轮：会话级权限三档、Seatbelt 沙盒、流程编排与外部触发、自动路由与思考深度、副面板工作区、Agent Bundle v3、MCP Apps 副面板 + 内联卡片、记忆与上下文治理、轮级变更、ACP 外部助手、mac_use、9 套内置主题与 76 套设计系统。原来那处「设计系统库」重复标题已随重写移除。
 
 ## 验收
 
