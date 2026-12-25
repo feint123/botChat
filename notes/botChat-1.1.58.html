@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.58</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.58</h1>
+<h2>botChat 1.1.58</h2>
+<p>本次更新带来 <strong>会话回退与局部压缩</strong>、<strong>Worktree AI 自动合回</strong>、<strong>技能创建与 AI 生成修复</strong>，并进一步完善时间线折叠、隐私掩码设置、QuickBar 与智能思考路由展示。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>会话回退与部分压缩</strong>：时间线支持「回到这里」回退到指定轮次，以及「整理前面对话」局部压缩历史上下文，提供选择、确认与撤销交互。</li>
+  <li><strong>技能创建与 AI 生成修复</strong>：可在本机创建、编辑和删除技能，支持 AI 生成与修复 SKILL.md 并安全写入，附带资源文件与来源标识。</li>
+  <li><strong>Worktree AI 自动合回与守护撤销</strong>：AI 临时副本可自动合回主分支，冲突文件与待审项直接提示， Guardian 拦截时可安全撤销。</li>
+  <li><strong>自动放行审计徽标与智能路由展示</strong>：桌面端展示低风险自动放行审计徽标与智能思考路由胶囊；输入栏思考档位新增显式「自动」选项，并以语义色与锁标区分自动/手动档。</li>
+  <li><strong>QuickBar 来源与启动台</strong>：整合命令、文件、技能来源与项目文件索引，改进查询解析、内联详情与启动台布局。</li>
+  <li><strong>Gateway 辅助与引导</strong>：新增 Gateway assist、模型信息与状态指标及 onboarding 体验；兼容 Codex 控制项与 additional_tools，并移除 gemini-cli 目标。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>时间线与轮末收尾</strong>：完善时间线折叠、过程高亮与轮末变更收尾，聊天面板标签、浮动面板、审批卡片、错误提示与侧栏细节一并调整。</li>
+  <li><strong>设置页与隐私掩码</strong>：出站掩码新增「替换风格」可视化二选一卡片；统一设置页组件、表单样式与快捷键目录，权限设置表单同步优化。</li>
+  <li><strong>主顶栏入口收敛</strong>：项目与分支切换统一收拢到主顶栏固定位置，发消息前后位置不变；移除不再使用的活动热力图、上下文分段与提供方分配等设置页。</li>
+  <li><strong>会话辅助建议</strong>：智能决策与会话辅助共用同一生效开关，建议新鲜度仅按对话真相行判定，避免被 activity 与工具行误刷新。</li>
+  <li><strong>思考档位显示</strong>：仅当所选档位仍在可用列表中时显示手动锁定态，避免已失效档位造成界面与实际路由不符。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>修复中段压缩补齐 kept_ids 时锚点前用户请求被裁掉，以及会话工作笔记计数不准的问题。</li>
+  <li>智能思考路由失败时兜底档位统一使用 fallback_effort。</li>
+  <li>隐藏主列时禁用子树快捷键，避免授权条隐藏按钮被误触发。</li>
+</ul>
+</body>
+</html>
