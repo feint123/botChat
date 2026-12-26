@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>botChat 1.1.59</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0 auto; max-width: 720px; padding: 32px 20px 64px;
+         font: 15px/1.7 -apple-system, "PingFang SC", system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 20px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { background: rgba(127,127,127,.16); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  pre { background: rgba(127,127,127,.12); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #0a66c2; }
+</style>
+</head>
+<body>
+<h1>botChat 1.1.59</h1>
+<h2>botChat 1.1.59</h2>
+<p>本次更新带来 <strong>确定性 Shell 编排节点与受管凭据保险箱</strong>、<strong>全应用「AI 一键代劳 / 一键修复」入口</strong>、<strong>Shell 沙盒开关</strong>，并增强内置浏览器语义快照与操控能力、持久化编排工作台布局，同时接入内置终端实时输出并优化主列宽度与失败节点引导。</p>
+<h3>新增</h3>
+<ul>
+  <li><strong>确定性 Shell 编排节点</strong>：编排步骤新增 <code>shell</code> 与 <code>shell:bash</code> / <code>shell:zsh</code> / <code>shell:sh</code> 执行器，可在节点抽屉直接编写命令、选择解释器、插入 <code>$ORCH_RUN_GOAL</code>、<code>$ORCH_ARTIFACTS_DIR</code> 等上下文变量，并配置执行沙盒、网络访问（断网 / 域名白名单 / 允许联网）与凭据注入模式（代理隔离 / 作用域注入）。</li>
+  <li><strong>执行沙盒开关与安全边界</strong>：Shell 步骤默认在 OS 内核沙盒内运行，限制在工作区与产物目录；确需访问沙盒外能力时可切换「关闭沙盒（本机直跑）」，此时凭据注入与联网策略收拢，并强制要求人类预授权锁定命令摘要；沙盒失败提示会给出关闭沙盒并授权的路径。</li>
+  <li><strong>受管凭据保险箱</strong>：编排中心新增「凭据」页签，可加密保存并校验 GitHub 令牌、环境变量密钥、SSH 部署私钥等，支持编辑、删除与按工作区限定可用范围；密钥加密落库、保存后不再回显，执行日志自动脱敏，凭据通过宿主白名单代理或作用域环境变量按需注入，不开放本机钥匙串。</li>
+  <li><strong>Shell 预授权指纹锁</strong>：涉及凭据、外网、项目写入或关闭沙盒的命令需在界面点击「确认并授权」后锁定授权，可定时自动运行；命令或安全配置一旦改动即需重新授权，Agent 不可代为批准特权闸门。</li>
+  <li><strong>内置 <code>/orch</code> 编排技能</strong>：新增 <code>orch</code> 内置技能，提供跨轮 DAG 编排工具的调用通路与 Shell 步骤使用指引，编排引导同步更新。</li>
+  <li><strong>编排与内置终端联动</strong>：编排工作台顶栏新增「终端」入口（显示后台运行数与失败角标，⌘J 开关），步骤卡片提供「在终端查看」；Shell 节点输出实时进入内置终端后台任务，可直接查看并停止，停止会同步取消对应节点执行。</li>
+  <li><strong>全应用 AI 一键代劳 / 一键修复</strong>：新增统一 AI 接管通道，在设置、工作区变更、聊天、编排与计划任务等场景提供「让 AI 帮我安装」「AI 一键修复」「AI 一键排查」「AI 一键解决冲突」等入口，覆盖外部 ACP Agent / MCP 服务 / Tailscale / Git 插件安装、暂存冲突、提交分组与提交失败、聊天故障、编排失败步骤与凭据校验、定时任务失败运行；AI 直接执行修复并验证，提示词严格脱敏，不索取或输出明文密钥。</li>
+  <li><strong>浏览器语义快照与高级操控</strong>：内置浏览器支持 A11y 语义快照（稳定短引用 <code>@e1</code>、<code>@e2</code>、穿透 Shadow DOM 与同源 iframe、差异模式）、按引用或文本点击/输入/滚动/按键/下拉选择/悬停/勾选、导航与页面条件等待、页签与历史管理、截图上传媒体库（可叠加编号标注），以及登录、支付、验证码场景下的人工 Handoff 接管。</li>
+</ul>
+<h3>改进</h3>
+<ul>
+  <li><strong>编排工作台布局与状态持久化</strong>：Hub 页签、筛选、工作区选择、视图模式、DAG 缩放、Deck 状态与节点高级选项展开态自动保存；从编排入口返回时恢复最近打开的 run，节点抽屉接入失败引导卡。</li>
+  <li><strong>失败节点引导与通知排版</strong>：失败节点独立引导卡集中呈现错误说明与「AI 一键修复」「直接重试」「查看执行输出 / 查看终端」「复制为新草稿」等动作，按场景渐进披露；状态横幅与通知文案基线、横向自适应同步优化。</li>
+  <li><strong>主列宽度不再受 800pt 静态限制</strong>：分栏中对话主列仅保留 320pt 下限，打开副面板时按窗口可用宽动态封顶并始终为副列留出至少 300pt；宽屏下主列可拖得更宽。</li>
+  <li><strong>Shell 节点配置与工具</strong>：节点创建、失败重派（含切换到 Shell）及 MCP 编排接口均支持 <code>shell_config</code>；<code>orch_inspect</code> 可查看节点授权状态与当前工作区可用凭据的只读元数据（不含明文）；修改 Shell 配置后原授权自动失效。</li>
+  <li><strong>节点超时与重试配置</strong>：新建节点、克隆流程和模板提取时正确保留超时、最大重试次数、退避间隔与打回轮数设置。</li>
+  <li><strong>编排卡片与待办提示</strong>：统一卡片表面与描边，调整「等你点头」待审批提示的图标、字重与间距，问题文本可完整换行显示。</li>
+</ul>
+<h3>修复</h3>
+<ul>
+  <li>用户在界面批准 Shell 预授权后，系统立即写入授权指纹并自动派发处于就绪状态的衔接节点，避免步骤停留在等待状态。</li>
+  <li>删除编排流程、取消节点或打回重做时，同步终止对应的 Shell 执行与内置终端后台任务，避免残留进程继续运行。</li>
+</ul>
+<h3>需要动作</h3>
+<ul>
+  <li>首次运行涉及凭据、外网、项目写入的 Shell 步骤，或关闭沙盒以本机直跑的 Shell 步骤前，需在编排界面完成「确认并授权」；修改命令、沙盒开关、绑定凭据、网络策略或工作区范围后须重新授权。</li>
+  <li>Shell 步骤如需使用受管凭据，请先在编排中心「凭据」页签加密添加并绑定，密钥保存后不再回显。</li>
+</ul>
+</body>
+</html>
